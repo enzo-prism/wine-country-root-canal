@@ -27,6 +27,15 @@ export function VineyardLights({ className = "" }: { readonly className?: string
       {layers.map((layer) => (
         <span key={layer} className={`wc-vl wc-vl-${layer}`} />
       ))}
+      {/* Light snow over the band, three depths (at most a dozen flakes on a phone). */}
+      <span className="wc-vl-snow">
+        <span className="wc-sway wc-sway-far">
+          <span className="wc-snow wc-snow-far" />
+        </span>
+        <span className="wc-sway wc-sway-mid">
+          <span className="wc-snow wc-snow-mid" />
+        </span>
+      </span>
     </div>
   )
 }

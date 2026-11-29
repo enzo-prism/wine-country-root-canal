@@ -175,9 +175,12 @@ export default function Footer() {
 
         <p className="wc-season-only mt-12 flex items-center gap-3 font-serif text-lg leading-snug text-brand-cream md:text-xl">
           <span aria-hidden="true" className="wc-art wc-art-ornament wc-ornament h-9 w-7 shrink-0" />
-          <span>
+          <span className="wc-greet wc-greet-christmas">
             <span className="italic">Merry Christmas</span> and a happy, healthy new year from Dr. Anderson and the
             team.
+          </span>
+          <span className="wc-greet wc-greet-newyear">
+            <span className="italic">Happy New Year</span> from Dr. Anderson and the team.
           </span>
         </p>
         <div className="mt-12 flex flex-col gap-4 border-t border-brand-cream/30 pt-6 text-xs opacity-90 lg:flex-row lg:items-center lg:justify-between">

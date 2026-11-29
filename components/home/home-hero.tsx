@@ -5,6 +5,9 @@ import { LinkButton } from "@/components/ui/link-button"
 import { googleReviewSummary } from "@/components/reviews/google-review-data"
 import { analyticsEvents } from "@/lib/analytics"
 import { VineyardLights } from "@/components/seasonal/vineyard-lights"
+import { DuskVineyard } from "@/components/seasonal/dusk-vineyard"
+import { SeasonPause } from "@/components/seasonal/season-pause"
+import { SeasonTap } from "@/components/seasonal/season-tap"
 import {
   APPOINTMENT_REQUEST_URL,
   PRACTICE_PHONE_DISPLAY,
@@ -85,18 +88,31 @@ export function HomeHero() {
     <section id="home" aria-labelledby="home-hero-heading" className="relative overflow-x-clip bg-brand-cream">
       <div className="container mx-auto grid items-center gap-8 px-4 pb-12 pt-6 sm:pt-10 md:px-6 lg:grid-cols-[11fr_9fr] lg:gap-16 lg:pb-20 lg:pt-14 xl:gap-24">
         <div className="min-w-0">
-          {/* December only (lib/seasonal.ts): hidden unless the head script switched the season on. */}
-          <p className="wc-season-only mb-5 inline-flex items-center gap-2 rounded-full border border-brand-merlot/15 bg-white/80 py-1 pl-1.5 pr-3.5 text-sm font-semibold text-brand-merlot shadow-sm lg:mb-6">
-            <span aria-hidden="true" className="wc-art wc-art-sprig size-6 shrink-0" />
-            Merry Christmas from Sonoma County
+          {/* December only (lib/seasonal.ts): hidden unless the head script switched the season on. The
+              greeting follows html[data-wc-phase]: advent and Christmas Eve/Day, then New Year from Dec 26. */}
+          <p className="wc-season-only wc-chip mb-5 inline-flex items-center gap-2 rounded-full border border-brand-merlot/15 bg-white/80 py-1 pl-1.5 pr-3.5 text-[0.8125rem] font-semibold text-brand-merlot shadow-sm sm:text-sm lg:mb-6">
+            <span aria-hidden="true" className="wc-art wc-art-sprig wc-chip-icon size-6 shrink-0" />
+            <span className="wc-greet wc-greet-christmas">
+              <span className="wc-foil font-serif text-[0.875rem] font-bold sm:text-[0.95rem]">Merry Christmas</span> from Sonoma County
+            </span>
+            <span className="wc-greet wc-greet-newyear">
+              <span className="wc-foil font-serif text-[0.875rem] font-bold sm:text-[0.95rem]">Happy New Year</span> from Sonoma County
+            </span>
           </p>
           {/* Small screens: compact portrait byline so the doctor has a face in the first screen. */}
           <div className="mb-5 flex items-center gap-4 lg:mb-7">
             <div className="wc-ring-host relative shrink-0 lg:hidden">
-              <div className="size-[72px] overflow-hidden rounded-full bg-brand-rose-beige/20 ring-2 ring-white shadow-md sm:size-20">
+              <span aria-hidden="true" className="wc-season-only wc-ring-glow" />
+              <div className="relative size-[72px] overflow-hidden rounded-full bg-brand-rose-beige/20 ring-2 ring-white shadow-md sm:size-20">
                 <HeroHeadshot />
+                {/* December: warm light from the wreath's bulbs pooling on the portrait. */}
+                <span aria-hidden="true" className="wc-season-only wc-pool wc-pool-ring" />
               </div>
-              <span aria-hidden="true" className="wc-season-only wc-art wc-art-wreath wc-ring" />
+              {/* December: the grapevine wreath, lit; a tap swings it and chases its lights. */}
+              <SeasonTap className="wc-season-only wc-art wc-art-wreath wc-ring" />
+              <span aria-hidden="true" className="wc-season-only wc-ring-glints">
+                <span />
+              </span>
             </div>
             <p className="text-sm leading-snug text-brand-dark-text/80 sm:text-base">
               <span className="block font-semibold text-brand-dark-text">Dr. Craig Wm. Anderson, DDS</span>
@@ -178,22 +194,31 @@ export function HomeHero() {
         <figure className="relative mx-auto hidden w-full max-w-[440px] lg:block">
           {/* The offset frame wraps the portrait only, so it never crosses the caption. */}
           <div className="relative">
+            {/* December: the Sonoma vineyard at dusk behind the portrait, clipped clear of the text column. */}
+            <DuskVineyard />
             <div
               aria-hidden="true"
-              className="absolute -bottom-4 -right-4 h-full w-full rounded-sm border border-brand-merlot/25"
+              className="wc-frame absolute -bottom-4 -right-4 h-full w-full rounded-sm border border-brand-merlot/25"
             />
             <div className="relative aspect-[4/5] overflow-hidden rounded-sm bg-brand-rose-beige/20 shadow-xl">
               <HeroHeadshot />
+              {/* December: the vineyard's warm light spilling onto the portrait's edges. */}
+              <span aria-hidden="true" className="wc-season-only wc-pool wc-pool-portrait" />
             </div>
             {/* December: a grapevine wreath hung on the frame's corner, clear of the portrait's face. */}
-            <span aria-hidden="true" className="wc-season-only wc-art wc-art-wreath wc-wreath" />
+            <SeasonTap className="wc-season-only wc-art wc-art-wreath wc-wreath" />
+            {/* Wide screens: the pause button sits in the dusk sky, right of the portrait. */}
+            <SeasonPause className="wc-pause-scene absolute left-[calc(100%+12px)] top-[-28px] z-10" />
           </div>
           <figcaption className="mt-8 text-sm text-brand-dark-text/75">
             Dental degree and endodontic certificate, University of Southern California
           </figcaption>
         </figure>
       </div>
-      <VineyardLights className="-mt-6 lg:-mt-12" />
+      {/* Small screens keep the vineyard as a band under the hero; large screens have it behind the portrait. */}
+      <VineyardLights className="-mt-6 lg:hidden" />
+      {/* December: pause the looping snow and twinkle (top corner of the hero, clear of every control). */}
+      <SeasonPause className="wc-pause-hero absolute right-3 top-6 z-10 sm:right-4 sm:top-10 md:right-6 lg:top-4" />
     </section>
   )
 }

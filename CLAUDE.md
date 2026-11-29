@@ -124,8 +124,10 @@ element with no build error. Add the token to `tailwind.config.ts` first.
   `.wc-season-only`, which is unlayered CSS and beats Tailwind display utilities on the same
   element, so put breakpoint visibility on a wrapper. Every `url("/seasonal/...")` in
   `globals.css` must exist (unit test). Preview with `?season=christmas`, opt out with
-  `?season=off`. Keep holiday copy free of invented hours, closures or offers. See README
-  "Seasonal layer" to retire it.
+  `?season=off`; add `&phase=eve|newyear` or `&daypart=day|dusk|night` for the time arc.
+  Loops must be gated on `html[data-wc-motion="on"]:not([data-wc-paused])` so the pause
+  button and reduced motion stop them. Keep holiday copy free of invented hours, closures
+  or offers. See README "Seasonal layer" to retire it.
 
 ### Important Configuration Notes
 - `next.config.mjs` has:

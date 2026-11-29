@@ -218,6 +218,8 @@ a dusk vineyard band under the hero whose light strings switch on row by row bef
 lights on the Sonoma oak, a grapevine wreath on Dr. Anderson's portrait, a string of lights
 under the header and over the footer, a starry night with one shooting star on the practice
 statement band, firelight behind the office-hours card, and a short footer greeting.
+On desktop the hero portrait sits in a lit dusk vineyard (rows of warm lights receding to
+the hills, a winery and the Sonoma oak) that follows the visitor's clock.
 
 - **When:** 2026-11-27 through 2026-12-31 on Santa Rosa time (`America/Los_Angeles`).
   Pages are static, so the decision is made in the browser by an inline `<head>` script
@@ -225,17 +227,30 @@ statement band, firelight behind the office-hours card, and a short footer greet
   before first paint. Any error leaves it off. No redeploy is needed on either date.
 - **Preview / opt out:** `?season=christmas` previews it on any date for the rest of the tab
   session, `?season=off` turns it off in this browser, `?season=auto` resets both.
-- **Files:** `lib/seasonal.ts` (dates, script), `components/seasonal/*` (`VineyardLights`,
-  `SeasonPlay`), the "Seasonal layer" block at the end of `app/globals.css`, art and favicon
+- **Phase and time of day:** the same script sets `data-wc-phase` (`advent` Nov 27 to Dec 23,
+  `eve` Dec 24 to 25, `newyear` Dec 26 to 31) and `data-wc-daypart` (`day`, `dusk` from 30
+  minutes before to 30 minutes after the Santa Rosa sunset in the weekly `sunsets` table,
+  `night`), and re-checks the daypart every 10 minutes. Eve plays a one-off moment (rows
+  light one by one, a light chase, the star); New Year swaps the greetings and adds gold
+  bursts. Preview with `&phase=eve|newyear` and `&daypart=day|dusk|night` (ignored when the
+  season is off, not remembered).
+- **Pause:** loops (twinkle, layered snow) run only while motion is allowed and carry a
+  snowflake "Pause holiday animations" button in the hero (`SeasonPause`). The choice is
+  saved in `localStorage` (`wc-season-paused`) and sets `data-wc-paused`. The button is
+  hidden, and nothing loops, under reduced motion or Save-Data.
+- **Files:** `lib/seasonal.ts` (dates, phases, sunsets, script), `components/seasonal/*`
+  (`VineyardLights`, `DuskVineyard`, `SeasonPause`, `SeasonTap`, `SeasonPlay`), the "Seasonal layer" block at the end of `app/globals.css`, art and favicon
   in `public/seasonal/christmas-2026/`. Markup lives in the hero, practice statement, home
   contact, navbar, footer and not-found view, always `aria-hidden` and `.wc-season-only`.
 - **Cost out of season:** all art is CSS-background SVG, so nothing downloads unless the
   attribute is set, and season-only markup is `display: none`.
 - **Motion:** transform, opacity and clip-path only; the intro plays once per browser session
-  and ends by about 4.6s; below-the-fold moments play once when scrolled into view. Reduced
-  motion or Save-Data keep the decorations and drop all motion.
-- **Tests:** `lib/seasonal.test.ts` (date boundaries at local midnight, preview, opt-out,
-  storage blocked, intro, favicon, every CSS art URL exists) and
+  and ends by about 4.6s; below-the-fold moments play once when scrolled into view. Tapping
+  a wreath or the vineyard replays a short shimmer or light wave (decorative, `aria-hidden`,
+  never over a control). Reduced motion or Save-Data keep the lit decorations and drop all
+  motion.
+- **Tests:** `lib/seasonal.test.ts` (date, phase and dusk-window boundaries, preview,
+  opt-out, storage blocked, intro, pause restore, favicon, every CSS art URL exists) and
   `tests/e2e/seasonal.spec.ts`.
 - **Retire or roll forward:** set `activeSeason` to `null` in `lib/seasonal.ts` to ship no
   script, or point it at a new theme with new dates and a new `public/seasonal/<id>/` folder.
