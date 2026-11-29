@@ -80,7 +80,9 @@ const linkClass =
 
 export default function Footer() {
   return (
-    <footer className="bg-brand-merlot font-sans text-brand-cream">
+    <footer className="relative bg-brand-merlot font-sans text-brand-cream">
+      {/* December only (lib/seasonal.ts): warm lights strung along the top edge, inside the padding. */}
+      <span aria-hidden="true" className="wc-season-only wc-garland-night pointer-events-none absolute inset-x-0 top-0" />
       <div className="container mx-auto px-4 py-12 md:px-6 md:py-16">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
           {/* Brand + NAP */}
@@ -171,6 +173,13 @@ export default function Footer() {
           </div>
         </div>
 
+        <p className="wc-season-only mt-12 flex items-center gap-3 font-serif text-lg leading-snug text-brand-cream md:text-xl">
+          <span aria-hidden="true" className="wc-art wc-art-ornament wc-ornament h-9 w-7 shrink-0" />
+          <span>
+            <span className="italic">Merry Christmas</span> and a happy, healthy new year from Dr. Anderson and the
+            team.
+          </span>
+        </p>
         <div className="mt-12 flex flex-col gap-4 border-t border-brand-cream/30 pt-6 text-xs opacity-90 lg:flex-row lg:items-center lg:justify-between">
           <ul className="flex flex-wrap items-center gap-x-5 gap-y-1" aria-label="Social and map links">
             {socialLinks.map(({ label, href, icon: Icon }) => (

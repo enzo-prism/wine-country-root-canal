@@ -9,6 +9,7 @@ import { ArrowRight, Phone } from "lucide-react"
 import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
 import { PageShell } from "@/components/page-shell"
+import { VineyardLights } from "@/components/seasonal/vineyard-lights"
 import { LinkButton } from "@/components/ui/link-button"
 import { analyticsAttributes, analyticsEvents } from "@/lib/analytics"
 import { APPOINTMENT_REQUEST_URL, PRACTICE_PHONE_DISPLAY, PRACTICE_PHONE_HREF } from "@/lib/practice"
@@ -77,6 +78,8 @@ export function NotFoundView() {
               </ul>
             </nav>
           </div>
+          {/* December: the homepage's vineyard lights, so a wrong turn still lands somewhere warm. */}
+          <VineyardLights className="mt-10 overflow-hidden rounded-sm shadow-lg" />
         </div>
       </PageShell>
       <Footer />

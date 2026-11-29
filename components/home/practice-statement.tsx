@@ -3,6 +3,7 @@ import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { FadeInSection } from "@/components/fade-in-section"
 import { googleReviewSummary } from "@/components/reviews/google-review-data"
+import { SeasonPlay } from "@/components/seasonal/season-play"
 
 /**
  * Merlot statement band: breaks the cream-card rhythm, introduces the practice, and gives the
@@ -33,6 +34,13 @@ export function PracticeStatement() {
         loading="lazy"
         className="-z-10 object-cover opacity-10 mix-blend-luminosity"
       />
+      {/* December: a starry wine-country night (and one shooting star) in the band's top padding,
+          clear of the copy. */}
+      <SeasonPlay className="wc-season-only wc-night pointer-events-none absolute inset-x-0 top-0 h-[52px] overflow-hidden md:h-[64px] lg:h-[96px]">
+        <span className="wc-night-stars" />
+        <span className="wc-night-bright" />
+        <span className="wc-shooting-star" />
+      </SeasonPlay>
       <FadeInSection className="container mx-auto px-4 md:px-6">
         <div className="grid items-center gap-12 lg:grid-cols-[3fr_2fr] lg:gap-20">
           <div>

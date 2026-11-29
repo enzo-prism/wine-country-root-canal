@@ -3,6 +3,7 @@ import { Mail, MapPin, Phone, Printer } from "lucide-react"
 import { FadeInSection } from "@/components/fade-in-section"
 import { AfterHoursNote } from "@/components/after-hours-note"
 import { LinkButton } from "@/components/ui/link-button"
+import { SeasonPlay } from "@/components/seasonal/season-play"
 import { analyticsAttributes, analyticsEvents } from "@/lib/analytics"
 import {
   APPOINTMENT_REQUEST_URL,
@@ -93,17 +94,22 @@ export function HomeContact() {
             </address>
           </div>
 
-          <div className="rounded-md border border-brand-merlot/10 bg-white p-6 shadow-sm sm:p-8">
-            <h3 className="font-serif text-2xl text-brand-merlot">Office hours</h3>
-            <dl className="mt-4 divide-y divide-brand-merlot/15 text-brand-dark-text/90">
-              {hours.map((row) => (
-                <div key={row.days} className="flex justify-between gap-4 py-3">
-                  <dt>{row.days}</dt>
-                  <dd className="font-medium">{row.time}</dd>
-                </div>
-              ))}
-            </dl>
-            <AfterHoursNote analyticsLocation="homepage_hours" variant="compact" className="mt-5" />
+          <div className="relative isolate">
+            {/* December: a fireside glow behind the card and a frosted olive sprig on its corner. */}
+            <SeasonPlay className="wc-season-only wc-hearth pointer-events-none absolute -inset-3 -z-10 sm:-inset-6" threshold={0.6} />
+            <div className="relative rounded-md border border-brand-merlot/10 bg-white p-6 shadow-sm sm:p-8">
+              <span aria-hidden="true" className="wc-season-only wc-art wc-art-corner pointer-events-none absolute right-2 top-2 w-24 sm:w-28" />
+              <h3 className="font-serif text-2xl text-brand-merlot">Office hours</h3>
+              <dl className="mt-4 divide-y divide-brand-merlot/15 text-brand-dark-text/90">
+                {hours.map((row) => (
+                  <div key={row.days} className="flex justify-between gap-4 py-3">
+                    <dt>{row.days}</dt>
+                    <dd className="font-medium">{row.time}</dd>
+                  </div>
+                ))}
+              </dl>
+              <AfterHoursNote analyticsLocation="homepage_hours" variant="compact" className="mt-5" />
+            </div>
           </div>
         </div>
       </FadeInSection>

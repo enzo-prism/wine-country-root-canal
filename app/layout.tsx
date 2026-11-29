@@ -8,6 +8,7 @@ import { GA4_TYPEFORM_LEAD_SCRIPT } from "@/lib/ga4-typeform-lead-script"
 import { APPOINTMENT_TYPEFORM_ID, GA4_BOOTSTRAP_SCRIPT } from "@/lib/ga4"
 import { DEFAULT_OG_IMAGE } from "@/lib/seo"
 import { buildSiteGraph } from "@/lib/schema"
+import { activeSeason, buildSeasonScript } from "@/lib/seasonal"
 
 // Self-hosted so `next build` does not fetch Google Fonts. 15.5.28 still
 // crashes when css2 returns an extensionless `/l/font?kit=` URL (next.js#99114).
@@ -92,8 +93,11 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
+    // suppressHydrationWarning: the seasonal head script (lib/seasonal.ts) may add
+    // data-wc-* attributes to <html> before React hydrates.
+    <html lang="en" suppressHydrationWarning>
       <head>
+        {activeSeason ? <script dangerouslySetInnerHTML={{ __html: buildSeasonScript(activeSeason) }} /> : null}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(buildSiteGraph()) }} />
       </head>
       <body

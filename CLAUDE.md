@@ -119,6 +119,14 @@ element with no build error. Add the token to `tailwind.config.ts` first.
 - **`lib/schema.ts` structured data has no `logo`**; the favicon is maintained separately in `/public/icons`. Do not point it at `/images/91f17c7b-…png` — that file is the patient-forms
   QR code, not a logo.
 
+- **Seasonal layer (Christmas 2026).** `lib/seasonal.ts` injects a `<head>` script that sets
+  `data-wc-season="christmas"` from Nov 27 through Dec 31 (Pacific). Season-only markup uses
+  `.wc-season-only`, which is unlayered CSS and beats Tailwind display utilities on the same
+  element, so put breakpoint visibility on a wrapper. Every `url("/seasonal/...")` in
+  `globals.css` must exist (unit test). Preview with `?season=christmas`, opt out with
+  `?season=off`. Keep holiday copy free of invented hours, closures or offers. See README
+  "Seasonal layer" to retire it.
+
 ### Important Configuration Notes
 - `next.config.mjs` has:
   - `images.remotePatterns` allowing `res.cloudinary.com`

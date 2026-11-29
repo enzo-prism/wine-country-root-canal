@@ -211,6 +211,36 @@ If a new review is collected:
 - Mobile menu includes `Patient Reviews` link to `/testimonials`
 - Footer includes `Patient Testimonials` under "Our Practice"
 
+## Seasonal layer (Christmas 2026)
+
+A small, optional layer of December delight on top of the normal design, never a re-theme:
+a dusk vineyard band under the hero whose light strings switch on row by row before a star
+lights on the Sonoma oak, a grapevine wreath on Dr. Anderson's portrait, a string of lights
+under the header and over the footer, a starry night with one shooting star on the practice
+statement band, firelight behind the office-hours card, and a short footer greeting.
+
+- **When:** 2026-11-27 through 2026-12-31 on Santa Rosa time (`America/Los_Angeles`).
+  Pages are static, so the decision is made in the browser by an inline `<head>` script
+  (`buildSeasonScript` in `lib/seasonal.ts`) that sets `<html data-wc-season="christmas">`
+  before first paint. Any error leaves it off. No redeploy is needed on either date.
+- **Preview / opt out:** `?season=christmas` previews it on any date for the rest of the tab
+  session, `?season=off` turns it off in this browser, `?season=auto` resets both.
+- **Files:** `lib/seasonal.ts` (dates, script), `components/seasonal/*` (`VineyardLights`,
+  `SeasonPlay`), the "Seasonal layer" block at the end of `app/globals.css`, art and favicon
+  in `public/seasonal/christmas-2026/`. Markup lives in the hero, practice statement, home
+  contact, navbar, footer and not-found view, always `aria-hidden` and `.wc-season-only`.
+- **Cost out of season:** all art is CSS-background SVG, so nothing downloads unless the
+  attribute is set, and season-only markup is `display: none`.
+- **Motion:** transform, opacity and clip-path only; the intro plays once per browser session
+  and ends by about 4.6s; below-the-fold moments play once when scrolled into view. Reduced
+  motion or Save-Data keep the decorations and drop all motion.
+- **Tests:** `lib/seasonal.test.ts` (date boundaries at local midnight, preview, opt-out,
+  storage blocked, intro, favicon, every CSS art URL exists) and
+  `tests/e2e/seasonal.spec.ts`.
+- **Retire or roll forward:** set `activeSeason` to `null` in `lib/seasonal.ts` to ship no
+  script, or point it at a new theme with new dates and a new `public/seasonal/<id>/` folder.
+  Delete the components, CSS block and art when the layer is no longer wanted.
+
 ## SEO and Trust Signals
 
 - The about and testimonial sections are intended to support trust, conversion, and local relevance

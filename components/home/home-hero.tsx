@@ -4,6 +4,7 @@ import { ArrowRight, BadgeCheck, CalendarClock, GraduationCap, Phone, ScanLine, 
 import { LinkButton } from "@/components/ui/link-button"
 import { googleReviewSummary } from "@/components/reviews/google-review-data"
 import { analyticsEvents } from "@/lib/analytics"
+import { VineyardLights } from "@/components/seasonal/vineyard-lights"
 import {
   APPOINTMENT_REQUEST_URL,
   PRACTICE_PHONE_DISPLAY,
@@ -84,10 +85,18 @@ export function HomeHero() {
     <section id="home" aria-labelledby="home-hero-heading" className="relative overflow-x-clip bg-brand-cream">
       <div className="container mx-auto grid items-center gap-8 px-4 pb-12 pt-6 sm:pt-10 md:px-6 lg:grid-cols-[11fr_9fr] lg:gap-16 lg:pb-20 lg:pt-14 xl:gap-24">
         <div className="min-w-0">
+          {/* December only (lib/seasonal.ts): hidden unless the head script switched the season on. */}
+          <p className="wc-season-only mb-5 inline-flex items-center gap-2 rounded-full border border-brand-merlot/15 bg-white/80 py-1 pl-1.5 pr-3.5 text-sm font-semibold text-brand-merlot shadow-sm lg:mb-6">
+            <span aria-hidden="true" className="wc-art wc-art-sprig size-6 shrink-0" />
+            Merry Christmas from Sonoma County
+          </p>
           {/* Small screens: compact portrait byline so the doctor has a face in the first screen. */}
           <div className="mb-5 flex items-center gap-4 lg:mb-7">
-            <div className="size-[72px] shrink-0 overflow-hidden rounded-full bg-brand-rose-beige/20 ring-2 ring-white shadow-md sm:size-20 lg:hidden">
-              <HeroHeadshot />
+            <div className="wc-ring-host relative shrink-0 lg:hidden">
+              <div className="size-[72px] overflow-hidden rounded-full bg-brand-rose-beige/20 ring-2 ring-white shadow-md sm:size-20">
+                <HeroHeadshot />
+              </div>
+              <span aria-hidden="true" className="wc-season-only wc-art wc-art-wreath wc-ring" />
             </div>
             <p className="text-sm leading-snug text-brand-dark-text/80 sm:text-base">
               <span className="block font-semibold text-brand-dark-text">Dr. Craig Wm. Anderson, DDS</span>
@@ -176,12 +185,15 @@ export function HomeHero() {
             <div className="relative aspect-[4/5] overflow-hidden rounded-sm bg-brand-rose-beige/20 shadow-xl">
               <HeroHeadshot />
             </div>
+            {/* December: a grapevine wreath hung on the frame's corner, clear of the portrait's face. */}
+            <span aria-hidden="true" className="wc-season-only wc-art wc-art-wreath wc-wreath" />
           </div>
           <figcaption className="mt-8 text-sm text-brand-dark-text/75">
             Dental degree and endodontic certificate, University of Southern California
           </figcaption>
         </figure>
       </div>
+      <VineyardLights className="-mt-6 lg:-mt-12" />
     </section>
   )
 }

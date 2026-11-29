@@ -430,6 +430,9 @@ export default function Navbar() {
           </Sheet>
         </div>
       </div>
+      {/* December only (lib/seasonal.ts): a garland of jewel-tone lights along the header's lower edge,
+          inside the header box so it never covers the page. */}
+      <span aria-hidden="true" className="wc-season-only wc-garland pointer-events-none absolute inset-x-0 bottom-0" />
     </header>
   )
 }
