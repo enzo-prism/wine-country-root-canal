@@ -3,6 +3,7 @@
 // Static markup, but a client component on purpose: a server component's whole element tree is
 // serialized into every page's RSC payload (twice, since the root not-found view also renders the
 // footer), while a client component ships once as a small cached JS chunk. No hooks or state.
+import PrismSignature from "./PrismSignature";
 import Link from "next/link"
 import { MapPin, Phone, Mail, Printer, Clock, Facebook, Linkedin, Star, ExternalLink } from "lucide-react"
 import { analyticsAttributes, analyticsEvents } from "@/lib/analytics"
@@ -210,6 +211,7 @@ export default function Footer() {
             </span>
           </div>
         </div>
+        <PrismSignature />
       </div>
     </footer>
   )
