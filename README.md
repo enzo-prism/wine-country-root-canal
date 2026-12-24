@@ -171,10 +171,10 @@ Review data is centralized in:
 components/reviews/google-review-data.ts
 ```
 
-Current synced state (public listing verified 2026-11-06):
+Current synced state (public listing verified 2026-12-24):
 
 - `googleReviewSummary.rating`: `4.9`
-- `googleReviewSummary.totalReviews`: `206` (live Google Business listing count)
+- `googleReviewSummary.totalReviews`: `210` (live Google Business listing count)
 - `googleReviewSummary.importedReviewRows`: `163`
 - `googleReviews` dataset rows: `163`
 - Current verified imported distribution: `160` five-star rows and `3` one-star rows

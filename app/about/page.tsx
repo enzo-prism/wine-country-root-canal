@@ -15,9 +15,9 @@ import { AppointmentCta } from "@/components/appointment-cta"
 import { PageSchema } from "@/components/page-schema"
 
 export const metadata = buildMetadata({
-  title: "Dr. Craig Anderson, Endodontist | Wine Country Root Canal",
+  title: "Dr. Craig Anderson, Endodontist in Santa Rosa, CA",
   description:
-    "Get to know Dr. Craig Wm. Anderson and our philosophy of compassionate, specialist endodontic care for Sonoma County patients.",
+    "Meet Dr. Craig Wm. Anderson, DDS, a USC-trained endodontist in Santa Rosa, CA. In dentistry since 1997 and endodontics-only since 2005.",
   path: "/about",
 })
 

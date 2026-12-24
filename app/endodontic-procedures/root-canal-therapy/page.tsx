@@ -17,7 +17,7 @@ import type { OnThisPageItem } from "@/components/on-this-page"
 import { PageSchema } from "@/components/page-schema"
 
 export const metadata = buildMetadata({
-  title: "Santa Rosa Root Canal Therapy | Wine Country Root Canal",
+  title: "Root Canal Treatment in Santa Rosa, CA | Dr. Craig Anderson",
   description:
     "Root canal treatment in Santa Rosa, CA with endodontist Dr. Craig Anderson: signs you need one, each step, comfort, timing, the crown, and aftercare.",
   path: "/endodontic-procedures/root-canal-therapy",
@@ -86,7 +86,7 @@ export default function RootCanalTherapyPage() {
     {
       question: "Is root canal therapy cost-effective?",
       answer:
-        "Yes. Saving your natural tooth is usually more cost-effective than extracting it and replacing it with an implant, bridge, or denture. Root canal therapy restores function while helping you avoid the additional procedures and time that replacements require. Many dental insurance plans cover a portion of endodontic care, and our team can review your benefits ahead of time. If you have questions about costs or financing options, we’ll walk you through them before treatment begins.",
+        "Yes. Saving your natural tooth is usually more cost-effective than extracting it and replacing it with an implant, bridge, or denture. Root canal therapy restores function while helping you avoid the additional procedures and time that replacements require. Many dental insurance plans cover a portion of endodontic care, and our team can review your benefits ahead of time. If you have questions about costs or payment, we’ll walk you through them before treatment begins.",
     },
     {
       question: "Can root canal treatment affect overall health?",
@@ -232,7 +232,7 @@ export default function RootCanalTherapyPage() {
               What is Root Canal Therapy?
             </h2>
             <p className="mb-6 text-base leading-[26px] text-brand-dark-text/80 sm:text-lg">
-              Root canal therapy is a highly successful treatment used to save teeth that have become infected or
+              Root canal therapy is a treatment used to save teeth that have become infected or
               severely damaged. The procedure involves removing the infected or inflamed pulp from inside the tooth,
               cleaning and disinfecting the root canals, then filling and sealing the space.
             </p>

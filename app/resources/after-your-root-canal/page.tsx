@@ -17,9 +17,9 @@ import { AlertTriangle, Apple, Clock, Phone, ShieldCheck, Stethoscope } from "lu
 import { PageSchema } from "@/components/page-schema"
 
 export const metadata: Metadata = buildMetadata({
-  title: "Root Canal Recovery: What’s Normal and When to Call",
+  title: "Root Canal Aftercare Instructions: What’s Normal, When to Call",
   description:
-    "What to expect after a root canal in Santa Rosa, CA: normal soreness, how to manage discomfort, why the crown matters, and when to call our office.",
+    "Printable root canal aftercare instructions from a Santa Rosa endodontist: what to eat, normal soreness, managing discomfort, and warning signs to call about.",
   path: "/resources/after-your-root-canal",
 })
 

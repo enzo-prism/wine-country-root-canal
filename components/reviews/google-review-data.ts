@@ -8,8 +8,8 @@ export type GoogleReview = {
 
 export const googleReviewSummary = {
   rating: 4.9,
-  totalReviews: 206, // Live Google Maps listing verified 2026-11-06; see ops/seo-aeo-release-2026-11-06.md.
-  asOf: "2026-11-06",
+  totalReviews: 210, // Live Google listing verified 2026-12-24; see ops/seo-release-2026-12-24.md.
+  asOf: "2026-12-24",
   importedReviewRows: 163,
   verifiedFiveStarRows: 160,
   verifiedOneStarRows: 3,

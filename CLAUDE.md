@@ -88,6 +88,7 @@ This is a Next.js 15 application for Wine Country Root Canal, a dental practice 
 - `components/patient-education-note.tsx`: editorial attribution without claiming a clinician review
 - `lib/video-captions.ts` + `/public/captions`: source automatic captions, explicitly unverified
 - `ops/seo-aeo-release-2026-11-20.md`: current SEO/AEO release (entity graph, llms.txt, sitemap dates); `ops/seo-aeo-release-2026-11-06.md` covers the earlier page/measurement release
+- `ops/seo-release-2026-12-24.md`: search title/description test on five pages; record later title changes there so before/after windows stay clean
 - `components/breadcrumbs.tsx`, `components/reviewed-by.tsx`, `components/areas-we-serve.tsx`,
   `components/faq-details.tsx`: shared SEO / E-E-A-T sections
 
