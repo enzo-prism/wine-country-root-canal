@@ -76,7 +76,7 @@ export function ServicePageLayout({
         />
 
         <div className="py-8 md:py-12 lg:pb-20">
-          <div className="container mx-auto px-5 md:px-6">
+          <div className="container mx-auto px-4 md:px-6">
             <div className="mx-auto max-w-4xl space-y-10 text-base leading-[26px] md:space-y-14">
               {medicalReviewPath ? <MedicalReviewByline path={medicalReviewPath} /> : null}
 

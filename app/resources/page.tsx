@@ -116,6 +116,7 @@ export default function ResourcesPage() {
       <Navbar />
       <PageShell
         title="Patient Resources"
+        headerWidth="wide"
         description="Clear, expert answers to common questions about root canals and endodontic care."
         breadcrumbs={[
           { name: "Home", href: "/" },
@@ -125,7 +126,7 @@ export default function ResourcesPage() {
         <div className="container mx-auto px-4 md:px-6 space-y-12 md:space-y-20">
           {/* Introduction */}
           <FadeInSection>
-            <div className="mx-auto max-w-4xl [&>p]:max-w-3xl">
+            <div className="max-w-3xl">
               <h2 className="font-serif text-2xl sm:text-3xl text-brand-merlot mb-6">
                 Understand Your Endodontic Care
               </h2>
@@ -174,7 +175,7 @@ export default function ResourcesPage() {
 
           {/* Core Services */}
           <FadeInSection className="bg-white p-8 md:p-12 rounded-sm shadow-xl">
-            <div className="mx-auto max-w-4xl [&>p]:max-w-3xl mb-8">
+            <div className="mb-8 max-w-3xl">
               <h2 className="font-serif text-2xl sm:text-3xl text-brand-merlot mb-4">Explore Our Core Services</h2>
               <p className="text-base sm:text-lg text-brand-dark-text/80">
                 Ready to move from learning to treatment? These are the procedures we perform every day to save natural
@@ -186,7 +187,7 @@ export default function ResourcesPage() {
                 <Link
                   key={service.href}
                   href={service.href}
-                  className="group flex items-start gap-4 bg-brand-cream p-6 rounded-sm shadow-lg hover:shadow-xl transition-all duration-300"
+                  className="group flex items-start gap-4 border border-brand-rose-beige/20 bg-brand-cream p-6 rounded-sm shadow-lg hover:shadow-xl transition-all duration-300"
                 >
                   <div className="w-12 h-12 bg-brand-merlot text-white rounded-full flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-300">
                     {service.icon}

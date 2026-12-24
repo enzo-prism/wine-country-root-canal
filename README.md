@@ -65,7 +65,7 @@ https://www.winecountryrootcanal.com
 - `components/footer.tsx`: footer with `Patient Testimonials` link
 - `next.config.mjs`: image remote pattern config (`res.cloudinary.com`) + legacy redirects
 - `tests/accessibility/`: axe, keyboard, focus, reflow, reduced-motion, and navigation regression tests
-- `tests/e2e/`: public-route, conversion-link, contact-alternative, redirect, and browser-error tests
+- `tests/e2e/`: public-route, conversion-link, contact-alternative, redirect, browser-error, and layout (alignment, wrapping, 200% text) tests
 - `tests/fixtures.ts`: blocks GA4 and Vercel Analytics network traffic during automated QA, including public-domain tests
 - `playwright.config.ts`: production-build browser-test configuration
 - `eslint.config.mjs`: Next.js and JSX accessibility lint rules

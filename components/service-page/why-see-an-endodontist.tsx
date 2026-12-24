@@ -22,14 +22,9 @@ export function WhySeeAnEndodontist({ analyticsLocation }: { analyticsLocation: 
       aria-labelledby="why-see-an-endodontist-heading"
       className="scroll-mt-28 rounded-sm border-t-4 border-brand-merlot bg-white p-5 shadow-lg sm:p-8"
     >
-      <div className="mb-4 flex flex-wrap items-center gap-2.5">
-        <h2 id="why-see-an-endodontist-heading" className={SERVICE_H2_CLASS}>
-          Why see an endodontist?
-        </h2>
-        <span className="rounded-full bg-brand-merlot px-2 py-0.5 text-[11px] font-bold uppercase leading-4 tracking-[0.6px] text-brand-cream">
-          New
-        </span>
-      </div>
+      <h2 id="why-see-an-endodontist-heading" className={`mb-4 ${SERVICE_H2_CLASS}`}>
+        Why see an endodontist?
+      </h2>
       <p className="text-base leading-[26px] text-brand-dark-text/80">
         An endodontist is a dentist with two or more years of extra training focused on the inside of the tooth. Dr.
         Anderson&apos;s practice is dedicated to endodontics, so diagnosing tooth pain and saving natural teeth is what

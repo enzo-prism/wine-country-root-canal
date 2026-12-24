@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
-import { PageShell } from "@/components/page-shell"
+import { PAGE_COLUMN_CLASS, PageShell } from "@/components/page-shell"
 import { OnThisPage } from "@/components/on-this-page"
 import { AppointmentCta } from "@/components/appointment-cta"
 import { FadeInSection } from "@/components/fade-in-section"
@@ -10,6 +10,7 @@ import { FaqDetailsList } from "@/components/faq-details"
 import { LinkButton } from "@/components/ui/link-button"
 import { PrintAftercareButton } from "./print-aftercare-button"
 import { MedicalReviewByline } from "@/components/reviewed-by"
+import { RelatedLinks } from "@/components/related-links"
 import { buildMetadata } from "@/lib/seo"
 import { PRACTICE_PHONE_DISPLAY, PRACTICE_PHONE_HREF } from "@/lib/practice"
 import { analyticsAttributes, analyticsEvents } from "@/lib/analytics"
@@ -76,7 +77,7 @@ export default function AfterYourRootCanalPage() {
           { name: "After Your Root Canal", href: "/resources/after-your-root-canal" },
         ]}
       >
-        <div className="container mx-auto px-4 md:px-6 space-y-12 md:space-y-20">
+        <div className={`${PAGE_COLUMN_CLASS} space-y-12 md:space-y-20`}>
           <MedicalReviewByline path="/resources/after-your-root-canal" />
 
           <section id="aftercare-instructions" aria-labelledby="aftercare-instructions-title"
@@ -93,7 +94,7 @@ export default function AfterYourRootCanalPage() {
               <li>Keep up gentle brushing and flossing, including near the treated tooth.</li>
             </ul>
             <p>
-              <strong>When to call</strong>{" "}
+              <strong>When to call:</strong>{" "}
               Reach out if you have severe or increasing pain, swelling of the gums or face, a fever, or a bite that feels high or uneven.
               Also call if a temporary filling comes out, the tooth cracks or breaks, or you develop a reaction to a prescribed medication.
             </p>
@@ -146,24 +147,24 @@ export default function AfterYourRootCanalPage() {
               How to Manage Discomfort
             </h2>
             <div className="grid md:grid-cols-2 gap-8">
-              <div className="bg-brand-cream p-6 rounded-sm shadow-lg">
+              <div className="border border-brand-rose-beige/20 bg-brand-cream p-6 rounded-sm shadow-lg">
                 <ShieldCheck className="w-10 h-10 text-brand-merlot mb-3" />
                 <h3 className="font-serif text-xl text-brand-merlot mb-3">Pain relief and comfort</h3>
-                <ul className="space-y-2 text-brand-dark-text/80">
-                  <li>• Take over-the-counter pain relievers as directed, unless your physician advises otherwise.</li>
-                  <li>• Cool or room-temperature foods and drinks may feel more comfortable at first.</li>
-                  <li>• A cold compress on the outside of the cheek can help if there is minor swelling.</li>
-                  <li>• Rest for the remainder of the day if you feel tender.</li>
+                <ul className="list-disc pl-5 marker:text-brand-rose-beige space-y-2 text-brand-dark-text/80">
+                  <li>Take over-the-counter pain relievers as directed, unless your physician advises otherwise.</li>
+                  <li>Cool or room-temperature foods and drinks may feel more comfortable at first.</li>
+                  <li>A cold compress on the outside of the cheek can help if there is minor swelling.</li>
+                  <li>Rest for the remainder of the day if you feel tender.</li>
                 </ul>
               </div>
-              <div className="bg-brand-cream p-6 rounded-sm shadow-lg">
+              <div className="border border-brand-rose-beige/20 bg-brand-cream p-6 rounded-sm shadow-lg">
                 <Apple className="w-10 h-10 text-brand-merlot mb-3" />
                 <h3 className="font-serif text-xl text-brand-merlot mb-3">Eating and oral care</h3>
-                <ul className="space-y-2 text-brand-dark-text/80">
-                  <li>• Choose softer foods for the first day or two while the area settles.</li>
-                  <li>• Avoid chewing on the treated tooth until the final restoration is placed.</li>
-                  <li>• Wait for numbness to fully wear off before eating to avoid biting your cheek or tongue.</li>
-                  <li>• Keep up gentle brushing and flossing, including near the treated tooth.</li>
+                <ul className="list-disc pl-5 marker:text-brand-rose-beige space-y-2 text-brand-dark-text/80">
+                  <li>Choose softer foods for the first day or two while the area settles.</li>
+                  <li>Avoid chewing on the treated tooth until the final restoration is placed.</li>
+                  <li>Wait for numbness to fully wear off before eating to avoid biting your cheek or tongue.</li>
+                  <li>Keep up gentle brushing and flossing, including near the treated tooth.</li>
                 </ul>
               </div>
             </div>
@@ -199,11 +200,11 @@ export default function AfterYourRootCanalPage() {
 
           {/* Recovery timeline */}
           <FadeInSection className="bg-white p-6 sm:p-8 md:p-12 rounded-sm shadow-xl">
-            <div className="flex items-center justify-center gap-3 mb-8">
+            <div className="flex items-center gap-3 mb-8">
               <Clock className="w-8 h-8 text-brand-merlot" aria-hidden="true" />
               <h2 id="recovery-timeline" className="scroll-mt-24 font-serif text-2xl sm:text-3xl text-brand-merlot">A General Recovery Timeline</h2>
             </div>
-            <ol className="space-y-6 max-w-3xl mx-auto">
+            <ol className="max-w-3xl space-y-6">
               {[
                 {
                   step: "The first 24 hours",
@@ -232,7 +233,7 @@ export default function AfterYourRootCanalPage() {
                 </li>
               ))}
             </ol>
-            <p className="text-sm text-brand-dark-text/80 mt-6 text-center max-w-2xl mx-auto">
+            <p className="text-sm text-brand-dark-text/80 mt-6 max-w-2xl">
               Timelines vary from person to person. Yours may depend on the tooth, the extent of the original
               infection, and your overall health.
             </p>
@@ -249,15 +250,15 @@ export default function AfterYourRootCanalPage() {
                 Some soreness is expected, but certain symptoms are worth a phone call so we can check on you. Please
                 contact us if you notice any of the following:
               </p>
-              <ul className="grid sm:grid-cols-2 gap-x-8 gap-y-2 text-brand-dark-text/80 mb-6">
-                <li>• Severe or increasing pain, or pain not relieved by medication</li>
-                <li>• Swelling of the gums, face, or jaw</li>
-                <li>• A fever or a feeling of being generally unwell</li>
-                <li>• A bite that feels high or uneven</li>
-                <li>• A temporary filling that comes out</li>
-                <li>• The tooth cracks, chips, or breaks</li>
-                <li>• A rash or reaction to a prescribed medication</li>
-                <li>• Symptoms that get worse instead of better after a few days</li>
+              <ul className="list-disc pl-5 marker:text-brand-rose-beige grid sm:grid-cols-2 gap-x-8 gap-y-2 text-brand-dark-text/80 mb-6">
+                <li>Severe or increasing pain, or pain not relieved by medication</li>
+                <li>Swelling of the gums, face, or jaw</li>
+                <li>A fever or a feeling of being generally unwell</li>
+                <li>A bite that feels high or uneven</li>
+                <li>A temporary filling that comes out</li>
+                <li>The tooth cracks, chips, or breaks</li>
+                <li>A rash or reaction to a prescribed medication</li>
+                <li>Symptoms that get worse instead of better after a few days</li>
               </ul>
               <p className="text-brand-dark-text/80 mb-6">
                 If you are unsure whether something is normal, it is always reasonable to call and ask. For a severe
@@ -307,7 +308,7 @@ export default function AfterYourRootCanalPage() {
           </FadeInSection>
 
           {/* Sources note */}
-          <FadeInSection className="max-w-3xl mx-auto">
+          <FadeInSection>
             <div className="bg-white p-6 rounded-sm shadow-lg">
               <h2 className="font-serif text-xl text-brand-merlot mb-3">Sources</h2>
               <p className="text-brand-dark-text/80 mb-3">
@@ -328,23 +329,14 @@ export default function AfterYourRootCanalPage() {
           {/* Cross-links */}
           <FadeInSection className="bg-white shadow-sm p-6 md:p-8 rounded-sm">
             <h2 className="font-serif text-xl md:text-2xl text-brand-merlot mb-4">Related Patient Resources</h2>
-            <div className="flex flex-wrap gap-4 text-sm md:text-base">
-              <Link href="/endodontic-procedures/root-canal-therapy" className="text-brand-merlot hover:text-brand-rose-beige underline">
-                Root Canal Therapy
-              </Link>
-              <span className="text-brand-dark-text/40">•</span>
-              <Link href="/dental-emergencies" className="text-brand-merlot hover:text-brand-rose-beige underline">
-                Dental Emergencies
-              </Link>
-              <span className="text-brand-dark-text/40">•</span>
-              <Link href="/contact" className="text-brand-merlot hover:text-brand-rose-beige underline">
-                Contact Us
-              </Link>
-              <span className="text-brand-dark-text/40">•</span>
-              <Link href="/resources" className="text-brand-merlot hover:text-brand-rose-beige underline">
-                All Patient Resources
-              </Link>
-            </div>
+            <RelatedLinks
+              links={[
+                { href: "/endodontic-procedures/root-canal-therapy", label: "Root Canal Therapy" },
+                { href: "/dental-emergencies", label: "Dental Emergencies" },
+                { href: "/contact", label: "Contact Us" },
+                { href: "/resources", label: "All Patient Resources" },
+              ]}
+            />
           </FadeInSection>
 
           {/* CTA */}

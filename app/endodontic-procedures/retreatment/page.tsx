@@ -103,7 +103,7 @@ export default function RetreatmentPage() {
   const onThisPage: OnThisPageItem[] = [
     { id: "what-is-retreatment", label: "What is retreatment?" },
     { id: "patient-reviews", label: "Patient reviews" },
-    { id: "why-see-an-endodontist", label: "Why see an endodontist", isNew: true },
+    { id: "why-see-an-endodontist", label: "Why see an endodontist" },
     { id: "when-you-need-it", label: "When you need it" },
     { id: "retreatment-process", label: "The process" },
     { id: "faq", label: "Frequently asked questions" },
@@ -172,7 +172,7 @@ export default function RetreatmentPage() {
           </FadeInSection>
 
           <FadeInSection className="mx-auto max-w-4xl rounded-sm bg-white p-6 shadow-sm md:p-8">
-            <p className="text-center text-base text-brand-dark-text/80 sm:text-lg">
+            <p className="text-base text-brand-dark-text/80 sm:text-lg">
               Retreatment cases are one of the most common reasons an endodontist may recommend{" "}
               <Link
                 href="/cbct-scanner-santa-rosa"
@@ -341,23 +341,23 @@ export default function RetreatmentPage() {
           <FadeInSection className="rounded-sm bg-white p-8 shadow-lg">
             <h2 className="mb-6 font-serif text-[1.75rem] leading-[34px] text-brand-merlot sm:text-3xl">Recovery & Aftercare</h2>
             <div className="grid gap-6 md:grid-cols-3">
-              <div className="text-center">
-                <Clock className="mx-auto mb-3 h-12 w-12 text-brand-rose-beige" />
+              <div>
+                <Clock className="mb-3 h-10 w-10 text-brand-merlot" aria-hidden="true" />
                 <h3 className="mb-2 font-semibold text-brand-dark-text">Immediate Recovery</h3>
                 <p className="text-sm text-brand-dark-text/80">
                   Most patients experience minimal discomfort and can return to normal activities within 24-48 hours.
                 </p>
               </div>
-              <div className="text-center">
-                <RefreshCw className="mx-auto mb-3 h-12 w-12 text-brand-rose-beige" />
+              <div>
+                <RefreshCw className="mb-3 h-10 w-10 text-brand-merlot" aria-hidden="true" />
                 <h3 className="mb-2 font-semibold text-brand-dark-text">Healing Process</h3>
                 <p className="text-sm text-brand-dark-text/80">
                   Complete healing typically takes several months. We’ll monitor your progress with follow-up
                   appointments.
                 </p>
               </div>
-              <div className="text-center">
-                <Shield className="mx-auto mb-3 h-12 w-12 text-brand-rose-beige" />
+              <div>
+                <Shield className="mb-3 h-10 w-10 text-brand-merlot" aria-hidden="true" />
                 <h3 className="mb-2 font-semibold text-brand-dark-text">Long-term Care</h3>
                 <p className="text-sm text-brand-dark-text/80">
                   With proper care and a permanent restoration, your retreated tooth can last a lifetime.

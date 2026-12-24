@@ -51,11 +51,8 @@ const LinkButton = React.forwardRef<HTMLAnchorElement, LinkButtonProps>(
         ? React.cloneElement(icon, {
           "aria-hidden": true,
           focusable: "false",
-          className: cn(
-            "h-5 w-5", // Standard icon size within button
-            children ? (iconPosition === "left" ? "mr-2" : "ml-2") : "",
-            icon.props.className,
-          ),
+          // Size and spacing come from the button itself (`[&_svg]:size-4`, `gap-2`).
+          className: icon.props.className,
         })
       : null
 

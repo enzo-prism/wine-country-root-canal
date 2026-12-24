@@ -94,15 +94,15 @@ export default function Footer() {
             <p className="mt-1 text-sm opacity-90">Craig Wm. Anderson, DDS · Endodontics</p>
             <p className="mt-1 text-sm opacity-90">Saving natural teeth in Sonoma County.</p>
 
-            <address className="mt-6 space-y-3 text-sm not-italic opacity-90">
-              <p className="flex items-start">
+            <address className="mt-4 space-y-1 text-sm not-italic opacity-90">
+              <p className="flex items-start py-1.5">
                 <MapPin aria-hidden="true" focusable="false" className="mr-3 mt-0.5 h-5 w-5 shrink-0" />
                 <span>
                   4655 Hoen Ave Ste 2<br />
                   Santa Rosa, CA 95405
                 </span>
               </p>
-              <p className="flex items-start">
+              <p className="flex items-start py-1.5">
                 <Clock aria-hidden="true" focusable="false" className="mr-3 mt-0.5 h-5 w-5 shrink-0" />
                 <span>
                   Mon–Thu 8 AM–5 PM
@@ -130,7 +130,7 @@ export default function Footer() {
                   {PRACTICE_EMAIL}
                 </a>
               </p>
-              <p className="flex items-center">
+              <p className="flex min-h-11 items-center lg:min-h-8">
                 <Printer aria-hidden="true" focusable="false" className="mr-3 h-5 w-5 shrink-0" />
                 <span>
                   <span className="sr-only">Fax: </span>
@@ -151,7 +151,7 @@ export default function Footer() {
           </div>
 
           {/* Link columns */}
-          <div className="grid gap-8 sm:grid-cols-3 lg:col-span-7">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 lg:col-span-7">
             {footerColumns.map((column) => (
               <nav key={column.heading} aria-label={`Footer ${column.heading}`}>
                 <h2 className="mb-3 text-base font-semibold">{column.heading}</h2>

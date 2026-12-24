@@ -64,7 +64,7 @@ export function MapFacade({ className }: MapFacadeProps) {
                 href={GOOGLE_MAPS_PLACE_URL}
                 variant="brand-primary"
                 size="lg"
-                className="h-auto whitespace-normal px-6"
+                className="h-auto whitespace-normal px-4 sm:px-6"
                 target="_blank"
                 rel="noopener noreferrer"
                 icon={<Navigation />}
@@ -75,7 +75,7 @@ export function MapFacade({ className }: MapFacadeProps) {
                 href={APPLE_MAPS_URL}
                 variant="brand-outline"
                 size="lg"
-                className="h-auto whitespace-normal px-6"
+                className="h-auto whitespace-normal px-4 sm:px-6"
                 target="_blank"
                 rel="noopener noreferrer"
               >

@@ -1,7 +1,7 @@
 import Link from "next/link"
 import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
-import { PageShell } from "@/components/page-shell"
+import { PAGE_COLUMN_CLASS, PageShell } from "@/components/page-shell"
 import { OnThisPage } from "@/components/on-this-page"
 import { AppointmentCta } from "@/components/appointment-cta"
 import { FadeInSection } from "@/components/fade-in-section"
@@ -14,7 +14,6 @@ import {
   ShieldCheck,
   AlertTriangle,
   Stethoscope,
-  DollarSign,
   Clock,
   Heart,
   CheckCircle2,
@@ -119,7 +118,7 @@ export default function RootCanalVsExtractionPage() {
           { name: "Root Canal vs. Extraction", href: "/resources/root-canal-vs-extraction" },
         ]}
       >
-        <div className="container mx-auto px-4 md:px-6 space-y-12 md:space-y-20">
+        <div className={`${PAGE_COLUMN_CLASS} space-y-12 md:space-y-20`}>
           <FadeInSection>
             <MedicalReviewByline path="/resources/root-canal-vs-extraction" />
           </FadeInSection>
@@ -153,7 +152,7 @@ export default function RootCanalVsExtractionPage() {
 
           {/* Educational caveat */}
           <FadeInSection className="bg-white shadow-sm p-6 md:p-8 rounded-sm max-w-4xl mx-auto">
-            <p className="text-base sm:text-lg text-brand-dark-text/80 text-center">
+            <p className="text-base sm:text-lg text-brand-dark-text/80">
               This information is educational and does not replace individualized dental advice. The right option for
               your tooth depends on an exam, imaging, and your overall health.
             </p>
@@ -161,8 +160,8 @@ export default function RootCanalVsExtractionPage() {
 
           {/* Why saving the natural tooth is often preferred */}
           <FadeInSection className="bg-white p-6 sm:p-8 md:p-12 rounded-sm shadow-xl">
-            <div className="max-w-3xl mx-auto">
-              <div className="flex items-center gap-3 mb-4">
+            <div className="max-w-3xl">
+              <div className="flex items-start gap-3 mb-4">
                 <Smile className="w-9 h-9 text-brand-merlot shrink-0" aria-hidden="true" />
                 <h2 id="why-save-the-tooth" className="scroll-mt-24 font-serif text-2xl sm:text-3xl text-brand-merlot">
                   Why Saving the Natural Tooth Is Often Preferred
@@ -195,7 +194,7 @@ export default function RootCanalVsExtractionPage() {
 
           {/* When extraction may be recommended */}
           <FadeInSection className="grid md:grid-cols-2 gap-8">
-            <div className="bg-brand-cream p-6 md:p-8 rounded-sm shadow-lg">
+            <div className="border border-brand-rose-beige/20 bg-brand-cream p-6 md:p-8 rounded-sm shadow-lg">
               <AlertTriangle className="w-10 h-10 text-brand-merlot mb-4" aria-hidden="true" />
               <h3 className="font-serif text-xl md:text-2xl text-brand-merlot mb-3">
                 When Extraction May Be Recommended
@@ -204,14 +203,14 @@ export default function RootCanalVsExtractionPage() {
                 Sometimes a tooth cannot realistically be saved, and removal may be the more appropriate path. Situations
                 that can point toward extraction include:
               </p>
-              <ul className="space-y-2 text-brand-dark-text/80">
-                <li>• A tooth that is too broken down or decayed to be restored</li>
-                <li>• A severe or vertical root fracture</li>
-                <li>• Advanced bone loss around the tooth</li>
-                <li>• A tooth with a prognosis that is too uncertain to justify treatment</li>
+              <ul className="list-disc pl-5 marker:text-brand-rose-beige space-y-2 text-brand-dark-text/80">
+                <li>A tooth that is too broken down or decayed to be restored</li>
+                <li>A severe or vertical root fracture</li>
+                <li>Advanced bone loss around the tooth</li>
+                <li>A tooth with a prognosis that is too uncertain to justify treatment</li>
               </ul>
             </div>
-            <div className="bg-brand-cream p-6 md:p-8 rounded-sm shadow-lg">
+            <div className="border border-brand-rose-beige/20 bg-brand-cream p-6 md:p-8 rounded-sm shadow-lg">
               <Stethoscope className="w-10 h-10 text-brand-merlot mb-4" aria-hidden="true" />
               <h3 className="font-serif text-xl md:text-2xl text-brand-merlot mb-3">
                 An Endodontist Can Help Determine If a Tooth Is Savable
@@ -245,7 +244,7 @@ export default function RootCanalVsExtractionPage() {
             </div>
             <div className="grid md:grid-cols-2 gap-8">
               <div className="bg-white p-6 md:p-8 rounded-sm shadow-lg border-t-4 border-brand-merlot">
-                <h3 className="font-serif text-xl md:text-2xl text-brand-merlot mb-6 text-center">
+                <h3 className="font-serif text-xl md:text-2xl text-brand-merlot mb-6">
                   Root Canal + Crown
                 </h3>
                 <div className="space-y-5">
@@ -258,7 +257,7 @@ export default function RootCanalVsExtractionPage() {
                 </div>
               </div>
               <div className="bg-white p-6 md:p-8 rounded-sm shadow-lg border-t-4 border-brand-rose-beige">
-                <h3 className="font-serif text-xl md:text-2xl text-brand-merlot mb-6 text-center">
+                <h3 className="font-serif text-xl md:text-2xl text-brand-merlot mb-6">
                   Extraction + Implant
                 </h3>
                 <div className="space-y-5">
@@ -271,16 +270,10 @@ export default function RootCanalVsExtractionPage() {
                 </div>
               </div>
             </div>
-            <div className="mt-6 flex flex-wrap gap-3 text-sm">
-              <span className="inline-flex items-center text-brand-dark-text/80">
-                <DollarSign className="w-4 h-4 text-brand-merlot mr-1" aria-hidden="true" /> Implants are often more
-                expensive overall
-              </span>
-              <span className="inline-flex items-center text-brand-dark-text/80">
-                <Clock className="w-4 h-4 text-brand-merlot mr-1" aria-hidden="true" /> and can take longer from start to
-                finish.
-              </span>
-            </div>
+            <p className="mt-6 flex items-start gap-2 text-brand-dark-text/80">
+              <Clock className="mt-1 h-4 w-4 shrink-0 text-brand-merlot" aria-hidden="true" />
+              Implants are often more expensive overall and can take longer from start to finish.
+            </p>
             <p className="text-brand-dark-text/80 mt-4">
               For a closer look at what generally shapes fees, see our{" "}
               <Link href="/resources/root-canal-cost" className="text-brand-merlot hover:text-brand-rose-beige underline">
@@ -292,8 +285,8 @@ export default function RootCanalVsExtractionPage() {
 
           {/* Leaving an infected tooth untreated */}
           <FadeInSection className="bg-white p-6 sm:p-8 md:p-12 rounded-sm shadow-xl">
-            <div className="max-w-3xl mx-auto">
-              <div className="flex items-center gap-3 mb-4">
+            <div className="max-w-3xl">
+              <div className="flex items-start gap-3 mb-4">
                 <Heart className="w-9 h-9 text-brand-merlot shrink-0" aria-hidden="true" />
                 <h2 id="if-left-untreated" className="scroll-mt-24 font-serif text-2xl sm:text-3xl text-brand-merlot">
                   What Happens If an Infected Tooth Is Left Untreated
@@ -320,7 +313,7 @@ export default function RootCanalVsExtractionPage() {
 
           {/* Individualized / consult */}
           <FadeInSection className="grid md:grid-cols-2 gap-8">
-            <div className="bg-brand-cream p-6 md:p-8 rounded-sm shadow-lg">
+            <div className="border border-brand-rose-beige/20 bg-brand-cream p-6 md:p-8 rounded-sm shadow-lg">
               <ShieldCheck className="w-10 h-10 text-brand-merlot mb-4" aria-hidden="true" />
               <h3 className="font-serif text-xl md:text-2xl text-brand-merlot mb-3">The Decision Is Individualized</h3>
               <p className="text-brand-dark-text/80">
@@ -329,7 +322,7 @@ export default function RootCanalVsExtractionPage() {
                 your own preferences. A consultation is what determines the right path for you.
               </p>
             </div>
-            <div className="bg-brand-cream p-6 md:p-8 rounded-sm shadow-lg">
+            <div className="border border-brand-rose-beige/20 bg-brand-cream p-6 md:p-8 rounded-sm shadow-lg">
               <MapPin className="w-10 h-10 text-brand-merlot mb-4" aria-hidden="true" />
               <h3 className="font-serif text-xl md:text-2xl text-brand-merlot mb-3">Learn About Root Canal Therapy</h3>
               <p className="text-brand-dark-text/80 mb-4">
@@ -357,42 +350,42 @@ export default function RootCanalVsExtractionPage() {
           </FadeInSection>
 
           {/* Related links */}
-          <FadeInSection className="bg-white p-8 rounded-sm shadow-lg">
-            <h2 className="font-serif text-2xl text-brand-merlot mb-6">Explore Related Resources</h2>
-            <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6">
+          <FadeInSection className="bg-white p-4 sm:p-8 rounded-sm shadow-lg">
+            <h2 className="px-4 pt-2 font-serif text-2xl text-brand-merlot mb-4 sm:mb-6 sm:pt-0">Explore Related Resources</h2>
+            <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-2 sm:gap-4">
               <Link
                 href="/endodontic-procedures/root-canal-therapy"
-                className="text-center p-4 hover:bg-brand-cream rounded-sm transition-colors"
+                className="p-4 hover:bg-brand-cream rounded-sm transition-colors"
               >
-                <h3 className="font-semibold text-brand-dark-text mb-2">Root Canal Therapy</h3>
+                <h3 className="font-semibold text-brand-dark-text mb-1">Root Canal Therapy</h3>
                 <p className="text-sm text-brand-dark-text/80">How treatment saves a natural tooth</p>
               </Link>
               <Link
                 href="/resources/root-canal-cost"
-                className="text-center p-4 hover:bg-brand-cream rounded-sm transition-colors"
+                className="p-4 hover:bg-brand-cream rounded-sm transition-colors"
               >
-                <h3 className="font-semibold text-brand-dark-text mb-2">Root Canal Cost</h3>
+                <h3 className="font-semibold text-brand-dark-text mb-1">Root Canal Cost</h3>
                 <p className="text-sm text-brand-dark-text/80">What generally influences fees</p>
               </Link>
               <Link
                 href="/endodontic-procedures/apicoectomy"
-                className="text-center p-4 hover:bg-brand-cream rounded-sm transition-colors"
+                className="p-4 hover:bg-brand-cream rounded-sm transition-colors"
               >
                 <h3 className="font-semibold text-brand-dark-text mb-2">Apicoectomy</h3>
                 <p className="text-sm text-brand-dark-text/80">A surgical option to save a tooth</p>
               </Link>
               <Link
                 href="/endodontic-procedures/signs-symptoms"
-                className="text-center p-4 hover:bg-brand-cream rounded-sm transition-colors"
+                className="p-4 hover:bg-brand-cream rounded-sm transition-colors"
               >
                 <h3 className="font-semibold text-brand-dark-text mb-2">Signs & Symptoms</h3>
                 <p className="text-sm text-brand-dark-text/80">When to have a tooth evaluated</p>
               </Link>
-              <Link href="/contact" className="text-center p-4 hover:bg-brand-cream rounded-sm transition-colors">
+              <Link href="/contact" className="p-4 hover:bg-brand-cream rounded-sm transition-colors">
                 <h3 className="font-semibold text-brand-dark-text mb-2">Contact Us</h3>
                 <p className="text-sm text-brand-dark-text/80">Reach our Santa Rosa office</p>
               </Link>
-              <Link href="/resources" className="text-center p-4 hover:bg-brand-cream rounded-sm transition-colors">
+              <Link href="/resources" className="p-4 hover:bg-brand-cream rounded-sm transition-colors">
                 <h3 className="font-semibold text-brand-dark-text mb-2">Patient Resources</h3>
                 <p className="text-sm text-brand-dark-text/80">More educational guides</p>
               </Link>

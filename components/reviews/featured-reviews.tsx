@@ -6,6 +6,11 @@ interface FeaturedReviewsProps {
   heading?: string
 }
 
+/** Quotes inside the pull quote become single quotes, so the text never ends in doubled marks. */
+function withInnerQuotes(text: string) {
+  return text.replace(/["“]([^"“”]+)["”]/g, "‘$1’")
+}
+
 /** Large pull quotes chosen by theme (see `pickFeaturedReviews`). Server component. */
 export function FeaturedReviews({ reviews, heading = "In patients’ own words" }: FeaturedReviewsProps) {
   if (reviews.length === 0) return null
@@ -16,14 +21,14 @@ export function FeaturedReviews({ reviews, heading = "In patients’ own words" 
         <h2 id="featured-reviews-heading" className="font-serif text-3xl font-bold text-brand-merlot md:text-4xl">
           {heading}
         </h2>
-        <div className="mt-10 grid gap-10 md:grid-cols-3 md:gap-8">
+        <div className="mt-10 grid gap-10 lg:grid-cols-3 lg:gap-8">
           {reviews.map((review) => (
             <figure key={review.id} className="flex flex-col border-l-2 border-brand-rose-beige/50 pl-5 md:pl-6">
               <p className="text-xs font-semibold uppercase tracking-wider text-brand-rose-beige">
                 {getThemeLabel(review.theme)}
               </p>
               <blockquote className="mt-3 font-serif text-xl leading-snug text-brand-merlot sm:text-2xl md:text-[1.625rem]">
-                <p>&ldquo;{review.text}&rdquo;</p>
+                <p>&ldquo;{withInnerQuotes(review.text)}&rdquo;</p>
               </blockquote>
               <figcaption className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
                 <span className="font-semibold text-brand-dark-text">{review.name}</span>

@@ -2,12 +2,13 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
-import { PageShell } from "@/components/page-shell"
+import { PAGE_COLUMN_CLASS, PageShell } from "@/components/page-shell"
 import { OnThisPage } from "@/components/on-this-page"
 import { FadeInSection } from "@/components/fade-in-section"
 import { FaqDetailsList } from "@/components/faq-details"
 import { LinkButton } from "@/components/ui/link-button"
 import { MedicalReviewByline } from "@/components/reviewed-by"
+import { RelatedLinks } from "@/components/related-links"
 import { buildMetadata } from "@/lib/seo"
 import { APPOINTMENT_REQUEST_URL, PRACTICE_PHONE_DISPLAY, PRACTICE_PHONE_HREF } from "@/lib/practice"
 import { analyticsEvents } from "@/lib/analytics"
@@ -101,13 +102,13 @@ export default function DentalInjuriesPage() {
           { name: "Dental Injuries", href: "/resources/dental-injuries" },
         ]}
       >
-        <div className="container mx-auto px-4 md:px-6 space-y-12 md:space-y-20">
+        <div className={`${PAGE_COLUMN_CLASS} space-y-12 md:space-y-20`}>
           <MedicalReviewByline path="/resources/dental-injuries" />
 
           {/* Emergency CTA near the top */}
-          <FadeInSection className="bg-brand-cream border-l-4 border-brand-merlot p-6 rounded-sm">
+          <FadeInSection className="bg-brand-cream border-l-4 border-brand-merlot p-6 rounded-sm shadow-lg">
             <div className="flex items-center mb-4">
-              <Phone className="w-8 h-8 text-brand-merlot mr-3" />
+              <Phone className="w-8 h-8 shrink-0 text-brand-merlot mr-3" aria-hidden="true" />
               <h2 className="font-serif text-2xl text-brand-merlot">Knocked-Out Tooth? Call Now</h2>
             </div>
             <p className="text-brand-merlot mb-4 text-lg">
@@ -183,8 +184,8 @@ export default function DentalInjuriesPage() {
 
           {/* First aid for knocked-out tooth */}
           <FadeInSection className="bg-white p-6 sm:p-8 md:p-12 rounded-sm shadow-xl">
-            <div className="flex items-center justify-center gap-3 mb-3">
-              <Clock className="w-8 h-8 text-brand-merlot" aria-hidden="true" />
+            <div className="flex items-start gap-3 mb-3">
+              <Clock className="w-8 h-8 shrink-0 text-brand-merlot" aria-hidden="true" />
               <h2 id="knocked-out-tooth-first-aid" className="scroll-mt-24 font-serif text-2xl sm:text-3xl text-brand-merlot">
                 First Aid for a Knocked-Out Permanent Tooth
               </h2>
@@ -193,7 +194,7 @@ export default function DentalInjuriesPage() {
               This is time-critical. The steps below are general first-aid guidance to follow on the way to seeing a
               dentist, and the best outcomes are typically when the tooth is replaced quickly.
             </p>
-            <ol className="space-y-6 max-w-3xl mx-auto">
+            <ol className="max-w-3xl space-y-6">
               {[
                 {
                   step: "Pick it up by the crown",
@@ -232,7 +233,7 @@ export default function DentalInjuriesPage() {
                 </li>
               ))}
             </ol>
-            <div className="mt-8 max-w-3xl mx-auto bg-brand-cream p-5 rounded-sm shadow-md flex items-start gap-3">
+            <div className="mt-8 max-w-3xl border border-brand-rose-beige/20 bg-brand-cream p-5 rounded-sm shadow-md flex items-start gap-3">
               <Milk className="w-8 h-8 text-brand-merlot shrink-0" aria-hidden="true" />
               <p className="text-sm sm:text-base text-brand-dark-text/80">
                 Keep the tooth moist in milk or saliva, never plain water, until it can be treated. A knocked-out tooth
@@ -243,7 +244,7 @@ export default function DentalInjuriesPage() {
 
           {/* Why prompt care and how endodontists treat trauma */}
           <FadeInSection className="grid md:grid-cols-2 gap-8">
-            <div className="bg-brand-cream p-6 md:p-8 rounded-sm shadow-lg">
+            <div className="border border-brand-rose-beige/20 bg-brand-cream p-6 md:p-8 rounded-sm shadow-lg">
               <Clock className="w-10 h-10 text-brand-merlot mb-4" />
               <h3 className="font-serif text-xl md:text-2xl text-brand-merlot mb-3">Why prompt care matters</h3>
               <p className="text-brand-dark-text/80">
@@ -252,7 +253,7 @@ export default function DentalInjuriesPage() {
                 Even injuries that look minor can involve the inner tooth, so a prompt exam is worthwhile.
               </p>
             </div>
-            <div className="bg-brand-cream p-6 md:p-8 rounded-sm shadow-lg">
+            <div className="border border-brand-rose-beige/20 bg-brand-cream p-6 md:p-8 rounded-sm shadow-lg">
               <ScanSearch className="w-10 h-10 text-brand-merlot mb-4" />
               <h3 className="font-serif text-xl md:text-2xl text-brand-merlot mb-3">How endodontists treat trauma</h3>
               <p className="text-brand-dark-text/80">
@@ -308,7 +309,7 @@ export default function DentalInjuriesPage() {
           </FadeInSection>
 
           {/* Sources note */}
-          <FadeInSection className="max-w-3xl mx-auto">
+          <FadeInSection>
             <div className="bg-white p-6 rounded-sm shadow-lg">
               <h2 className="font-serif text-xl text-brand-merlot mb-3">Sources</h2>
               <p className="text-brand-dark-text/80 mb-3">
@@ -330,35 +331,20 @@ export default function DentalInjuriesPage() {
           {/* Cross-links */}
           <FadeInSection className="bg-white shadow-sm p-6 md:p-8 rounded-sm">
             <h2 className="font-serif text-xl md:text-2xl text-brand-merlot mb-4">Related Patient Resources</h2>
-            <div className="flex flex-wrap gap-4 text-sm md:text-base">
-              <Link href="/dental-emergencies" className="text-brand-merlot hover:text-brand-rose-beige underline font-medium">
-                Dental Emergencies
-              </Link>
-              <span className="text-brand-dark-text/40">•</span>
-              <Link href="/endodontic-procedures/root-canal-therapy" className="text-brand-merlot hover:text-brand-rose-beige underline">
-                Root Canal Therapy
-              </Link>
-              <span className="text-brand-dark-text/40">•</span>
-              <Link href="/cbct-scanner-santa-rosa" className="text-brand-merlot hover:text-brand-rose-beige underline">
-                CBCT & 3D Imaging
-              </Link>
-              <span className="text-brand-dark-text/40">•</span>
-              <Link href="/resources/cracked-tooth" className="text-brand-merlot hover:text-brand-rose-beige underline">
-                Cracked Teeth
-              </Link>
-              <span className="text-brand-dark-text/40">•</span>
-              <Link href="/contact" className="text-brand-merlot hover:text-brand-rose-beige underline">
-                Contact Us
-              </Link>
-              <span className="text-brand-dark-text/40">•</span>
-              <Link href="/resources" className="text-brand-merlot hover:text-brand-rose-beige underline">
-                All Patient Resources
-              </Link>
-            </div>
+            <RelatedLinks
+              links={[
+                { href: "/dental-emergencies", label: "Dental Emergencies" },
+                { href: "/endodontic-procedures/root-canal-therapy", label: "Root Canal Therapy" },
+                { href: "/cbct-scanner-santa-rosa", label: "CBCT & 3D Imaging" },
+                { href: "/resources/cracked-tooth", label: "Cracked Teeth" },
+                { href: "/contact", label: "Contact Us" },
+                { href: "/resources", label: "All Patient Resources" },
+              ]}
+            />
           </FadeInSection>
 
           {/* Final emergency CTA */}
-          <FadeInSection className="text-center py-8 sm:py-12 px-6 bg-brand-cream border-t-4 border-brand-merlot rounded-sm">
+          <FadeInSection className="rounded-sm border-t-4 border-brand-merlot bg-brand-cream px-6 py-8 text-center shadow-lg sm:py-12">
             <h2 className="font-serif text-2xl sm:text-3xl text-brand-merlot mb-4">Injured a Tooth? Don’t Wait</h2>
             <p className="text-lg sm:text-xl text-brand-dark-text/80 mb-8 max-w-xl mx-auto">
               For a knocked-out or badly injured tooth, quick care gives the best chance of saving it. Call us now.

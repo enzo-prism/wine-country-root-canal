@@ -87,6 +87,7 @@ export default function EndodonticProceduresPage() {
       <Navbar />
       <PageShell
         title="Endodontic Treatments in Santa Rosa, CA"
+        headerWidth="wide"
         description="Comprehensive endodontic care to save your natural teeth and eliminate pain with advanced, gentle techniques."
         breadcrumbs={[
           { name: "Home", href: "/" },
@@ -96,7 +97,7 @@ export default function EndodonticProceduresPage() {
         <div className="container mx-auto px-4 md:px-6 space-y-12 md:space-y-20">
           {/* Introduction Section */}
           <FadeInSection>
-            <div className="mx-auto max-w-4xl [&>p]:max-w-3xl">
+            <div className="max-w-3xl">
               <h2 className="font-serif text-2xl sm:text-3xl text-brand-merlot mb-6">
                 Expert Endodontic Care in Wine Country
               </h2>
@@ -163,8 +164,8 @@ export default function EndodonticProceduresPage() {
               Why Choose Endodontic Treatment?
             </h2>
             <div className="grid md:grid-cols-3 gap-8">
-              <div className="text-center">
-                <div className="w-16 h-16 bg-brand-cream rounded-full flex items-center justify-center mx-auto mb-4">
+              <div>
+                <div className="w-16 h-16 bg-brand-cream rounded-full flex items-center justify-center mb-4">
                   <BriefcaseMedical className="w-8 h-8 text-brand-merlot" />
                 </div>
                 <h3 className="font-serif text-lg text-brand-dark-text mb-2">Save Your Natural Tooth</h3>
@@ -172,8 +173,8 @@ export default function EndodonticProceduresPage() {
                   Preserve your natural tooth structure and avoid the need for extraction and replacement.
                 </p>
               </div>
-              <div className="text-center">
-                <div className="w-16 h-16 bg-brand-cream rounded-full flex items-center justify-center mx-auto mb-4">
+              <div>
+                <div className="w-16 h-16 bg-brand-cream rounded-full flex items-center justify-center mb-4">
                   <ShieldCheck className="w-8 h-8 text-brand-merlot" />
                 </div>
                 <h3 className="font-serif text-lg text-brand-dark-text mb-2">Eliminate Pain</h3>
@@ -181,8 +182,8 @@ export default function EndodonticProceduresPage() {
                   Advanced techniques and anesthesia ensure comfortable treatment and lasting pain relief.
                 </p>
               </div>
-              <div className="text-center">
-                <div className="w-16 h-16 bg-brand-cream rounded-full flex items-center justify-center mx-auto mb-4">
+              <div>
+                <div className="w-16 h-16 bg-brand-cream rounded-full flex items-center justify-center mb-4">
                   <RefreshCw className="w-8 h-8 text-brand-merlot" />
                 </div>
                 <h3 className="font-serif text-lg text-brand-dark-text mb-2">Restore Function</h3>

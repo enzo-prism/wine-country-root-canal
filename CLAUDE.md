@@ -89,6 +89,8 @@ This is a Next.js 15 application for Wine Country Root Canal, a dental practice 
 - `lib/video-captions.ts` + `/public/captions`: source automatic captions, explicitly unverified
 - `ops/seo-aeo-release-2026-11-20.md`: current SEO/AEO release (entity graph, llms.txt, sitemap dates); `ops/seo-aeo-release-2026-11-06.md` covers the earlier page/measurement release
 - `ops/seo-release-2026-12-24.md`: search title/description test on five pages; record later title changes there so before/after windows stay clean
+- `components/page-shell.tsx` exports `PAGE_COLUMN_CLASS`, the one reading column for guide pages (heading and body share a left edge); `components/related-links.tsx` renders related links with 44px targets
+- `tests/e2e/visual-layout.spec.ts`: column alignment, button labels at 320px, unbroken phone numbers, 200% text size
 - `components/breadcrumbs.tsx`, `components/reviewed-by.tsx`, `components/areas-we-serve.tsx`,
   `components/faq-details.tsx`: shared SEO / E-E-A-T sections
 
@@ -119,6 +121,13 @@ element with no build error. Add the token to `tailwind.config.ts` first.
   page reload). External links use `<a>` with `target="_blank" rel="noopener noreferrer"`.
 - **`lib/schema.ts` structured data has no `logo`**; the favicon is maintained separately in `/public/icons`. Do not point it at `/images/91f17c7b-…png` — that file is the patient-forms
   QR code, not a logo.
+
+- **There is no Tailwind typography plugin**, so `prose` classes do nothing. Long-form pages use
+  `.prose-page` from `globals.css`.
+- **Do not set `text-wrap: pretty` on paragraphs.** Safari's engine then wraps the footer address and
+  captions too early. Headings use `balance`.
+- **Print styles live in `globals.css`.** Browsers drop backgrounds on paper, so light text on a new
+  dark background needs `print-color-adjust: exact` or a dark print color.
 
 - **Seasonal layer (Christmas 2026).** `lib/seasonal.ts` injects a `<head>` script that sets
   `data-wc-season="christmas"` from Nov 27 through Dec 31 (Pacific). Season-only markup uses

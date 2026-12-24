@@ -291,7 +291,7 @@ export default function YourVisitPage() {
 
           {/* Cost + getting here */}
           <div className="mx-auto grid max-w-4xl gap-8 md:grid-cols-2">
-            <section aria-labelledby="cost-and-insurance" className="rounded-sm bg-brand-cream p-6 shadow-lg sm:p-8">
+            <section aria-labelledby="cost-and-insurance" className="rounded-sm border border-brand-rose-beige/20 bg-brand-cream p-6 shadow-lg sm:p-8">
               <DollarSign className="mb-3 h-9 w-9 text-brand-merlot" aria-hidden="true" />
               <h2 id="cost-and-insurance" className="scroll-mt-24 font-serif text-2xl text-brand-merlot mb-3">
                 Cost &amp; Insurance
@@ -309,7 +309,7 @@ export default function YourVisitPage() {
               </p>
             </section>
 
-            <section aria-labelledby="getting-here" className="rounded-sm bg-brand-cream p-6 shadow-lg sm:p-8">
+            <section aria-labelledby="getting-here" className="rounded-sm border border-brand-rose-beige/20 bg-brand-cream p-6 shadow-lg sm:p-8">
               <MapPin className="mb-3 h-9 w-9 text-brand-merlot" aria-hidden="true" />
               <h2 id="getting-here" className="scroll-mt-24 font-serif text-2xl text-brand-merlot mb-3">
                 Getting Here

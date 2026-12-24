@@ -244,7 +244,7 @@ export default function DentalEmergenciesPage() {
 
           {/* Our Commitment */}
           <FadeInSection className="grid md:grid-cols-2 gap-8">
-            <div className="bg-brand-cream p-6 md:p-8 rounded-sm shadow-lg">
+            <div className="border border-brand-rose-beige/20 bg-brand-cream p-6 md:p-8 rounded-sm shadow-lg">
               <Clock className="w-10 h-10 text-brand-merlot mb-3" />
               <h3 className="font-serif text-xl md:text-2xl text-brand-merlot mb-3">
                 Same-Day Care When Possible, Monday–Thursday
@@ -254,7 +254,7 @@ export default function DentalEmergenciesPage() {
                 emergency cases so that, whenever possible, you can be seen the same day you call during office hours.
               </p>
             </div>
-            <div className="bg-brand-cream p-6 md:p-8 rounded-sm shadow-lg">
+            <div className="border border-brand-rose-beige/20 bg-brand-cream p-6 md:p-8 rounded-sm shadow-lg">
               <Heart className="w-10 h-10 text-brand-merlot mb-3" />
               <h3 className="font-serif text-xl md:text-2xl text-brand-merlot mb-3">Compassionate Care</h3>
               <p className="text-brand-dark-text/80">
@@ -282,7 +282,7 @@ export default function DentalEmergenciesPage() {
               href={PRACTICE_PHONE_HREF}
               variant="brand-primary"
               size="lg"
-              className="px-8 text-base font-semibold md:px-10 md:text-lg"
+              className="px-6 text-base sm:px-8 font-semibold md:px-10 md:text-lg"
               icon={<Phone />}
               analyticsEvent={analyticsEvents.phoneClick}
               analyticsLocation="dental_emergencies_final_cta"

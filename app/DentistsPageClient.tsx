@@ -90,7 +90,7 @@ export default function DentistsPageClient() {
                 {valueProps.map((prop) => (
                   <div
                     key={prop.title}
-                    className="bg-brand-cream/50 p-6 rounded-lg flex flex-col sm:flex-row text-center sm:text-left items-center gap-6 border border-brand-cream"
+                    className="bg-brand-cream p-6 rounded-lg flex flex-col sm:flex-row text-center sm:text-left items-center gap-6 border border-brand-rose-beige/25"
                   >
                     <div className="flex-shrink-0 bg-white rounded-full p-4 shadow-sm">{prop.icon}</div>
                     <div>
@@ -104,7 +104,7 @@ export default function DentistsPageClient() {
           </section>
 
           {/* Technology Section */}
-          <section className="py-16 sm:py-24 border-t border-brand-cream">
+          <section className="py-16 sm:py-24 border-t border-brand-rose-beige/20">
             <FadeInSection className="text-center">
               <h2 className="font-serif text-3xl sm:text-4xl text-brand-merlot mb-4">Leveraging Advanced Technology</h2>
               <p className="text-lg text-brand-dark-text/80 mb-12 max-w-3xl mx-auto">
@@ -112,12 +112,12 @@ export default function DentistsPageClient() {
                 from more detailed imaging or microsurgical precision.
               </p>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-                <div className="bg-brand-cream/50 p-8 rounded-lg border border-brand-cream">
+                <div className="bg-brand-cream p-6 sm:p-8 rounded-lg border border-brand-rose-beige/25">
                   <Microscope className="w-10 h-10 text-brand-merlot mx-auto mb-4" />
                   <h3 className="font-semibold text-xl text-brand-dark-text">Surgical Microscopes</h3>
                   <p className="text-brand-dark-text/80 mt-2">Enhanced visualization for complex cases.</p>
                 </div>
-                <div className="bg-brand-cream/50 p-8 rounded-lg border border-brand-cream">
+                <div className="bg-brand-cream p-6 sm:p-8 rounded-lg border border-brand-rose-beige/25">
                   <Zap className="w-10 h-10 text-brand-merlot mx-auto mb-4" />
                   <h3 className="font-semibold text-xl text-brand-dark-text">CBCT Imaging</h3>
                   <p className="text-brand-dark-text/80 mt-2">
@@ -142,7 +142,7 @@ export default function DentistsPageClient() {
           </section>
         </div>
 
-        <section className="bg-white py-16 sm:py-24 border-t border-brand-cream">
+        <section className="bg-white py-16 sm:py-24 border-t border-brand-rose-beige/20">
           <FadeInSection className="container mx-auto px-4 md:px-6">
             <div className="max-w-5xl mx-auto">
               <div className="text-center mb-10">
@@ -156,15 +156,15 @@ export default function DentistsPageClient() {
               </div>
 
               <div className="grid md:grid-cols-2 gap-8 mb-10">
-                <div className="bg-brand-cream/50 p-8 rounded-lg border border-brand-cream">
+                <div className="bg-brand-cream p-6 sm:p-8 rounded-lg border border-brand-rose-beige/25">
                   <h3 className="font-serif text-2xl text-brand-merlot mb-4">Common referral scenarios</h3>
-                  <ul className="space-y-3 text-brand-dark-text/80">
+                  <ul className="list-disc pl-5 marker:text-brand-rose-beige space-y-3 text-brand-dark-text/80">
                     {cbctReferralScenarios.map((scenario) => (
-                      <li key={scenario}>• {scenario}</li>
+                      <li key={scenario}>{scenario}</li>
                     ))}
                   </ul>
                 </div>
-                <div className="bg-brand-cream/50 p-8 rounded-lg border border-brand-cream">
+                <div className="bg-brand-cream p-6 sm:p-8 rounded-lg border border-brand-rose-beige/25">
                   <h3 className="font-serif text-2xl text-brand-merlot mb-4">Communication back to your office</h3>
                   <p className="text-brand-dark-text/80 mb-4">
                     We prioritize timely communication, shared diagnostic findings, and clear restorative guidance so

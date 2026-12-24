@@ -101,8 +101,8 @@ export function MobileStickyCallBar({ analyticsLocation }: { analyticsLocation: 
       data-testid={MOBILE_STICKY_CALL_BAR_TEST_ID}
       hidden={!visible}
       className={cn(
-        "fixed inset-x-0 bottom-0 z-40 border-t border-brand-rose-beige/25 bg-white/[0.97] shadow-[0_-4px_12px_rgba(0,0,0,0.12)] lg:hidden",
-        "px-5 pt-3",
+        "print:hidden fixed inset-x-0 bottom-0 z-40 border-t border-brand-rose-beige/25 bg-white/[0.97] shadow-[0_-4px_12px_rgba(0,0,0,0.12)] lg:hidden",
+        "px-4 pt-3 md:px-6",
         "pb-[max(0.75rem,env(safe-area-inset-bottom,0px))]",
       )}
       aria-hidden={!visible}

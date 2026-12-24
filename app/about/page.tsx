@@ -170,10 +170,10 @@ export default function AboutPage() {
           {/* Practice Values Section */}
           <FadeInSection>
             <h2 className="font-serif text-3xl text-brand-merlot mb-8">Our Practice Values</h2>
-            <div className="grid md:grid-cols-3 gap-8">
+            <div className="grid gap-8 lg:grid-cols-3">
               {/* Safety Standards */}
               <Card className="bg-white shadow-xl border-t-4 border-brand-rose-beige">
-                <CardHeader className="flex-row items-center gap-4">
+                <CardHeader className="flex-row items-center gap-4 space-y-0">
                   <Shield aria-hidden="true" className="w-10 h-10 text-brand-merlot shrink-0" />
                   <h3 className="font-serif text-xl text-brand-merlot">Uncompromising Safety</h3>
                 </CardHeader>
@@ -184,7 +184,7 @@ export default function AboutPage() {
                     American Dental Association (ADA), the Occupational Safety and Health Administration (OSHA), and the
                     Center for Disease Control (CDC).
                   </p>
-                  <Link href="/resources/root-canal-safety" className="inline-block font-semibold text-brand-merlot hover:underline">
+                  <Link href="/resources/root-canal-safety" className="inline-block font-semibold text-brand-merlot underline underline-offset-2">
                     Read the evidence about root canal safety
                   </Link>
                 </CardContent>
@@ -192,7 +192,7 @@ export default function AboutPage() {
 
               {/* Patient Experience */}
               <Card className="bg-white shadow-xl border-t-4 border-brand-rose-beige">
-                <CardHeader className="flex-row items-center gap-4">
+                <CardHeader className="flex-row items-center gap-4 space-y-0">
                   <Heart aria-hidden="true" className="w-10 h-10 text-brand-merlot shrink-0" />
                   <h3 className="font-serif text-xl text-brand-merlot">Patient-Centered Experience</h3>
                 </CardHeader>
@@ -211,7 +211,7 @@ export default function AboutPage() {
 
               {/* Comprehensive Care */}
               <Card className="bg-white shadow-xl border-t-4 border-brand-rose-beige">
-                <CardHeader className="flex-row items-center gap-4">
+                <CardHeader className="flex-row items-center gap-4 space-y-0">
                   <Eye aria-hidden="true" className="w-10 h-10 text-brand-merlot shrink-0" />
                   <h3 className="font-serif text-xl text-brand-merlot">Focused Endodontic Care</h3>
                 </CardHeader>
@@ -242,7 +242,7 @@ export default function AboutPage() {
               reviews={googleReviews}
               averageRating={googleReviewSummary.rating}
               totalReviews={googleReviewSummary.totalReviews}
-            analyticsLocation="about_reviews"
+              analyticsLocation="about_reviews"
               compact
               maxVisible={6}
               showAllHref="/testimonials"
@@ -255,7 +255,7 @@ export default function AboutPage() {
             {/* Education Section */}
             <FadeInSection>
               <Card className="h-full bg-white shadow-xl border-t-4 border-brand-rose-beige">
-                <CardHeader className="flex-row items-center gap-4">
+                <CardHeader className="flex-row items-center gap-4 space-y-0">
                   <BookOpen aria-hidden="true" className="w-10 h-10 text-brand-merlot shrink-0" />
                   <h2 className="font-serif text-2xl text-brand-merlot">
                     Education & Continuing Education
@@ -294,7 +294,7 @@ export default function AboutPage() {
               {/* Professional Memberships Section */}
               <FadeInSection>
                 <Card className="min-w-0 bg-white shadow-xl border-t-4 border-brand-rose-beige">
-                  <CardHeader className="flex-row items-center gap-4">
+                  <CardHeader className="flex-row items-center gap-4 space-y-0">
                     <Users aria-hidden="true" className="w-10 h-10 text-brand-merlot shrink-0" />
                     <h2 className="font-serif text-2xl text-brand-merlot">Professional Memberships</h2>
                   </CardHeader>
@@ -326,7 +326,7 @@ export default function AboutPage() {
               {/* Outside the Office Section */}
               <FadeInSection>
                 <Card className="bg-white shadow-xl border-t-4 border-brand-rose-beige">
-                  <CardHeader className="flex-row items-center gap-4">
+                  <CardHeader className="flex-row items-center gap-4 space-y-0">
                     <Heart aria-hidden="true" className="w-10 h-10 text-brand-merlot shrink-0" />
                     <h2 className="font-serif text-2xl text-brand-merlot">Outside the Office</h2>
                   </CardHeader>

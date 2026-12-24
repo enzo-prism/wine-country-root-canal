@@ -155,7 +155,7 @@ export default function OnlineFormsPage() {
                 or email{" "}
                 <a
                   href={`mailto:${PRACTICE_EMAIL}`}
-                  className="font-medium text-brand-merlot underline underline-offset-4"
+                  className="break-words font-medium text-brand-merlot underline underline-offset-4"
                   {...analyticsAttributes(analyticsEvents.emailClick, "forms_help")}
                 >
                   {PRACTICE_EMAIL}

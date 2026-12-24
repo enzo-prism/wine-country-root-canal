@@ -6,6 +6,9 @@ import { AppointmentCta } from "@/components/appointment-cta"
 import { FadeInSection } from "@/components/fade-in-section"
 import { FaqDetailsList } from "@/components/faq-details"
 import { PatientEducationNote } from "@/components/patient-education-note"
+import { RelatedLinks } from "@/components/related-links"
+import { analyticsAttributes, analyticsEvents } from "@/lib/analytics"
+import { PRACTICE_PHONE_DISPLAY, PRACTICE_PHONE_HREF } from "@/lib/practice"
 import { buildMetadata } from "@/lib/seo"
 import Link from "next/link"
 import { ArrowLeft, CheckCircle2, DollarSign, ShieldCheck, Wallet } from "lucide-react"
@@ -125,7 +128,15 @@ export default function Page() {
                   A price found online may not include the examination, imaging, or final crown.
                 </p>
                 <p className="text-base sm:text-lg text-brand-dark-text/80">
-                  For care at our Santa Rosa office, call (707) 523-3636 to discuss the estimate process and the
+                  For care at our Santa Rosa office, call{" "}
+                  <a
+                    href={PRACTICE_PHONE_HREF}
+                    className="font-semibold text-brand-merlot underline underline-offset-4"
+                    {...analyticsAttributes(analyticsEvents.phoneClick, "root_canal_cost_intro")}
+                  >
+                    {PRACTICE_PHONE_DISPLAY}
+                  </a>{" "}
+                  to discuss the estimate process and the
                   insurance information to bring. Below are specific questions to ask before deciding on treatment.
                 </p>
               </div>
@@ -137,27 +148,29 @@ export default function Page() {
                 Have your dental plan details handy when you call. Tell us which tooth is bothering you and whether it
                 has had a root canal before. We can help you review your benefits. Your treatment estimate follows the exam.
               </p>
-              <table className="w-full max-w-3xl border-collapse text-left text-sm sm:text-base">
-                <caption className="text-left font-semibold pb-3">What to confirm before your visit</caption>
-                <thead className="bg-brand-cream">
-                  <tr><th scope="col" className="p-3">Item</th><th scope="col" className="p-3">Question to ask</th></tr>
-                </thead>
-                <tbody>
-                  {[
-                    ["Consultation", "What is the fee for my first exam?"],
-                    ["Imaging", "Which X-rays are included? If a 3D scan is recommended, what would it add?"],
-                    ["Root canal treatment", "Can I see the treatment and follow-up charges separately from the exam?"],
-                    ["Insurance", "Is the practice in my specific network? Who files the claim, and what is my estimated share?"],
-                    ["Payment", "When is payment due, and which payment methods or financing arrangements are available for my case?"],
-                    ["Final filling or crown", "Ask your restoring dentist for a separate estimate for this part of your care."],
-                  ].map(([item, question]) => (
-                    <tr key={item} className="border-b border-brand-merlot/20 align-top">
-                      <th scope="row" className="p-3 font-semibold">{item}</th>
-                      <td className="p-3">{question}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+              <div className="overflow-x-auto">
+                <table className="w-full max-w-3xl border-collapse text-left text-sm sm:text-base">
+                  <caption className="text-left font-semibold pb-3">What to confirm before your visit</caption>
+                  <thead className="bg-brand-cream">
+                    <tr><th scope="col" className="p-3">Item</th><th scope="col" className="p-3">Question to ask</th></tr>
+                  </thead>
+                  <tbody>
+                    {[
+                      ["Consultation", "What is the fee for my first exam?"],
+                      ["Imaging", "Which X-rays are included? If a 3D scan is recommended, what would it add?"],
+                      ["Root canal treatment", "Can I see the treatment and follow-up charges separately from the exam?"],
+                      ["Insurance", "Is the practice in my specific network? Who files the claim, and what is my estimated share?"],
+                      ["Payment", "When is payment due, and which payment methods or financing arrangements are available for my case?"],
+                      ["Final filling or crown", "Ask your restoring dentist for a separate estimate for this part of your care."],
+                    ].map(([item, question]) => (
+                      <tr key={item} className="border-b border-brand-merlot/20 align-top">
+                        <th scope="row" className="p-3 font-semibold">{item}</th>
+                        <td className="p-3">{question}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
               <p className="mt-4 text-sm text-brand-dark-text/80">Your insurer can confirm your deductible, remaining annual maximum and plan terms. Insurance benefits are estimates, not a guarantee of payment.</p>
               <div className="mt-6">
                 <AppointmentCta title="Ask About Your Estimate" description="Call our Santa Rosa team or request an appointment. Our team will follow up to confirm an available time." analyticsLocation="root_canal_cost_estimate" showVisitLink />
@@ -173,7 +186,7 @@ export default function Page() {
                 Tooth type is one part of an estimate. Anatomy and prior treatment also matter, so these descriptions
                 are not prices or a quote for your tooth.
               </p>
-              <div className="grid md:grid-cols-3 gap-6">
+              <div className="grid gap-6 lg:grid-cols-3">
                 {toothCostFactors.map((item) => (
                   <div key={item.tooth} className="bg-brand-cream p-6 rounded-sm shadow-lg border-l-4 border-brand-rose-beige">
                     <h3 className="font-serif text-xl text-brand-merlot mb-2">{item.tooth}</h3>
@@ -353,7 +366,7 @@ export default function Page() {
                   natural tooth, see the American Association of Endodontists (AAE):
                 </p>
                 <ul className="space-y-3">
-                  <li className="border-l-4 border-brand-cream pl-4">
+                  <li className="border-l-4 border-brand-rose-beige/40 pl-4">
                     <a
                       href="https://www.aae.org/patients/root-canal-treatment/root-canal-cost/"
                       target="_blank"
@@ -364,7 +377,7 @@ export default function Page() {
                     </a>
                     <p className="text-sm text-brand-dark-text/80 mt-1">American Association of Endodontists</p>
                   </li>
-                  <li className="border-l-4 border-brand-cream pl-4">
+                  <li className="border-l-4 border-brand-rose-beige/40 pl-4">
                     <a
                       href="https://www.aae.org/patients/root-canal-treatment/saving-natural-tooth/"
                       target="_blank"
@@ -384,23 +397,14 @@ export default function Page() {
               <h2 className="font-serif text-xl md:text-2xl text-brand-merlot mb-4">
                 Related Patient Resources
               </h2>
-              <div className="flex flex-wrap gap-4 text-sm md:text-base">
-                <Link href="/resources/root-canal-vs-extraction" className="text-brand-merlot hover:text-brand-rose-beige underline">
-                  Root Canal vs. Extraction
-                </Link>
-                <span className="text-brand-dark-text/40">•</span>
-                <Link href="/endodontic-procedures/root-canal-therapy" className="text-brand-merlot hover:text-brand-rose-beige underline">
-                  Root Canal Therapy
-                </Link>
-                <span className="text-brand-dark-text/40">•</span>
-                <Link href="/endodontic-procedures/retreatment" className="text-brand-merlot hover:text-brand-rose-beige underline">
-                  Root Canal Retreatment
-                </Link>
-                <span className="text-brand-dark-text/40">•</span>
-                <Link href="/contact" className="text-brand-merlot hover:text-brand-rose-beige underline">
-                  Contact Our Office
-                </Link>
-              </div>
+              <RelatedLinks
+                links={[
+                  { href: "/resources/root-canal-vs-extraction", label: "Root Canal vs. Extraction" },
+                  { href: "/endodontic-procedures/root-canal-therapy", label: "Root Canal Therapy" },
+                  { href: "/endodontic-procedures/retreatment", label: "Root Canal Retreatment" },
+                  { href: "/contact", label: "Contact Our Office" },
+                ]}
+              />
               <div className="mt-6">
                 <Link href="/resources" className="inline-flex items-center text-brand-merlot hover:underline">
                   <ArrowLeft className="w-4 h-4 mr-2" />

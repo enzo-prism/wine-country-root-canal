@@ -90,7 +90,7 @@ export function HomeHero() {
         <div className="min-w-0">
           {/* December only (lib/seasonal.ts): hidden unless the head script switched the season on. The
               greeting follows html[data-wc-phase]: advent and Christmas Eve/Day, then New Year from Dec 26. */}
-          <p className="wc-season-only wc-chip mb-5 inline-flex items-center gap-2 rounded-full border border-brand-merlot/15 bg-white/80 py-1 pl-1.5 pr-3.5 text-[0.8125rem] font-semibold text-brand-merlot shadow-sm sm:text-sm lg:mb-6">
+          <p className="wc-season-only wc-chip mb-7 inline-flex items-center gap-2 rounded-full border border-brand-merlot/15 bg-white/80 py-1 pl-1.5 pr-3.5 text-[0.8125rem] font-semibold text-brand-merlot shadow-sm sm:text-sm lg:mb-6">
             <span aria-hidden="true" className="wc-art wc-art-sprig wc-chip-icon size-6 shrink-0" />
             <span className="wc-greet wc-greet-christmas">
               <span className="wc-foil font-serif text-[0.875rem] font-bold sm:text-[0.95rem]">Merry Christmas</span> from Sonoma County
@@ -124,7 +124,7 @@ export function HomeHero() {
             id="home-hero-heading"
             className="text-balance font-serif text-4xl font-bold leading-[1.1] text-brand-merlot md:text-5xl xl:text-[3.25rem]"
           >
-            Santa Rosa Endodontist &amp; Root Canal Specialist
+            Santa Rosa Endodontist &amp; <span className="inline-block">Root Canal</span> Specialist
           </h1>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-brand-dark-text/80 sm:mt-6 sm:text-lg">
             Microscope-guided root canals in Santa Rosa, focused on one goal: saving your natural tooth whenever that is possible.
@@ -156,7 +156,7 @@ export function HomeHero() {
             </LinkButton>
             <Link
               href="/about"
-              className="group inline-flex min-h-11 items-center justify-center gap-1.5 rounded-sm px-2 font-semibold text-brand-merlot underline-offset-4 hover:underline focus-ring sm:justify-start"
+              className="group inline-flex min-h-11 items-center justify-center gap-1.5 rounded-sm px-2 font-semibold text-brand-merlot underline-offset-4 hover:underline focus-ring sm:justify-start sm:pl-0"
             >
               Meet Dr. Anderson
               <ArrowRight
