@@ -43,6 +43,35 @@
     --radius: 0.5rem;
   }
 
+  /* No stranded last words in headings. Keep this off paragraphs: WebKit's `text-wrap: pretty`
+     wraps shrink-to-fit text (footer address, captions) lines too early. */
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  /* At 200% text size a long word may break instead of pushing the page sideways. */
+  h1,
+  h2,
+  h3,
+  p,
+  li,
+  .font-serif,
+  a[href^="mailto:"] {
+    overflow-wrap: anywhere;
+  }
+
+  /* Playfair defaults to old-style figures, which dip below the line ("1997", "3D"). */
+  .font-serif {
+    font-variant-numeric: lining-nums;
+  }
+
+  /* A phone number in running text stays on one line whenever it fits. */
+  :where(p, li, dd) :where(a[href^="tel:"]) {
+    display: inline-block;
+  }
+
   .dark {
     /* Brand Colors in Dark Mode */
     --brand-cream: #3D3D3D; /* Inverted to dark */
@@ -137,6 +166,32 @@
     @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cream focus-visible:ring-offset-2 focus-visible:ring-offset-brand-merlot;
   }
 
+  /* Long plain-text pages (privacy, accessibility): paragraph rhythm and real list bullets. */
+  .prose-page > *,
+  .prose-page p,
+  .prose-page ul {
+    max-width: 48rem;
+  }
+  .prose-page p,
+  .prose-page ul {
+    line-height: 1.65;
+  }
+  .prose-page p + p,
+  .prose-page p + ul,
+  .prose-page ul + p {
+    margin-top: 1rem;
+  }
+  .prose-page ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+  }
+  .prose-page li + li {
+    margin-top: 0.5rem;
+  }
+  .prose-page li::marker {
+    color: var(--brand-rose-beige);
+  }
+
   /* Comfortable reading measure for long-form body copy. */
   .prose-measure {
     max-width: 68ch;
@@ -189,6 +244,37 @@ html {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     transition-delay: 0ms !important;
+  }
+}
+
+/* Browsers drop background colors on paper, so white-on-merlot text would print blank. */
+@media print {
+  .skip-link,
+  header button,
+  header nav {
+    display: none !important;
+  }
+
+  header {
+    position: static !important;
+  }
+
+  .bg-brand-merlot {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* The footer prints as plain dark text to save ink. */
+  footer,
+  footer * {
+    background: none !important;
+    color: #3d3d3d !important;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
   }
 }
 

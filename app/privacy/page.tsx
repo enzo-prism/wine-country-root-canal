@@ -97,9 +97,9 @@ export default function PrivacyPolicyPage() {
         description="Understanding how we protect your information and the terms of using our website."
       >
         <FadeInSection className="container mx-auto px-4 md:px-6">
-          <div className="prose prose-lg max-w-4xl mx-auto text-brand-dark-text/90">
+          <div className="prose-page max-w-4xl mx-auto text-brand-dark-text/90">
             <p className="text-sm text-brand-dark-text/80">Last updated: September 27, 2026</p>
-            <p className="mt-4">
+            <p>
               For help using this website or to request information in another format, read our{" "}
               <Link href="/accessibility" className="font-medium text-brand-merlot underline underline-offset-4">
                 accessibility statement

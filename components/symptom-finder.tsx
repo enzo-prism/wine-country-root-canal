@@ -123,7 +123,7 @@ export function SymptomFinder() {
           {symptoms.map((symptom) => (
             <li key={symptom.id}>
               <details className="group rounded-md border border-brand-merlot/15 bg-brand-cream transition-colors open:border-brand-merlot/40 open:bg-white open:shadow-md">
-                <summary className="flex min-h-[3.5rem] cursor-pointer list-none items-center justify-between gap-4 rounded-md px-5 py-4 font-serif text-lg text-brand-dark-text hover:text-brand-merlot focus-ring group-open:text-brand-merlot [&::-webkit-details-marker]:hidden">
+                <summary className="flex min-h-[3.5rem] md:min-h-[5.5rem] xl:min-h-[3.75rem] cursor-pointer list-none items-center justify-between gap-4 rounded-md px-5 py-4 font-serif text-lg text-brand-dark-text hover:text-brand-merlot focus-ring group-open:text-brand-merlot [&::-webkit-details-marker]:hidden">
                   {symptom.label}
                   <ChevronDown
                     aria-hidden="true"

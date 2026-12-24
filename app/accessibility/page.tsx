@@ -23,7 +23,7 @@ export default function AccessibilityPage() {
         description="Our goal is to make our website and services usable by everyone."
       >
         <FadeInSection className="container mx-auto px-4 md:px-6">
-          <div className="prose prose-lg max-w-4xl mx-auto text-brand-dark-text">
+          <div className="prose-page max-w-4xl mx-auto text-brand-dark-text">
             <p className="text-sm text-brand-dark-text/80">Last updated: November 6, 2026</p>
 
             <h2 className="font-serif text-2xl text-brand-merlot mt-8 mb-3">Our Commitment</h2>

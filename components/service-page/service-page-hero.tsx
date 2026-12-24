@@ -27,7 +27,7 @@ type ServicePageHeroProps = {
 export function ServicePageHero({ title, subtitle, intro, breadcrumbs, analyticsLocation }: ServicePageHeroProps) {
   return (
     <div className="border-b border-brand-rose-beige/20 bg-white">
-      <div className="container mx-auto px-5 pb-8 pt-5 md:px-6 md:pb-12 md:pt-8">
+      <div className="container mx-auto px-4 pb-8 pt-5 md:px-6 md:pb-12 md:pt-8">
         <div className="mx-auto max-w-4xl">
           <Breadcrumbs items={breadcrumbs} className="mb-5 md:mb-6" />
           <h1 className="font-serif text-4xl font-bold leading-[1.17] text-brand-merlot md:text-5xl md:leading-[1.08]">

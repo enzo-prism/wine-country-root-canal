@@ -1,7 +1,7 @@
 import Link from "next/link"
 import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
-import { PageShell } from "@/components/page-shell"
+import { PAGE_COLUMN_CLASS, PageShell } from "@/components/page-shell"
 import { Card } from "@/components/ui/card"
 import { MapPin, Phone, Mail, Clock, Printer, Navigation } from "lucide-react"
 import { FadeInSection } from "@/components/fade-in-section"
@@ -36,10 +36,10 @@ export default function ContactPageClient() {
         title="Contact Our Santa Rosa Endodontics Office"
         description="We're here to answer your questions and help you schedule an appointment."
       >
-        <div className="container mx-auto px-4 md:px-6 max-w-6xl">
+        <div className={PAGE_COLUMN_CLASS}>
           {/* Appointment Request CTA. Keep first in <main>: its tel: link is the page's primary call CTA. */}
           <FadeInSection>
-            <Card className="text-center py-8 px-6 mb-12 max-w-4xl mx-auto bg-brand-cream rounded-sm shadow-lg border-t-4 border-brand-merlot">
+            <Card className="text-center py-8 px-6 mb-12 bg-brand-cream rounded-sm shadow-lg border-t-4 border-brand-merlot">
               <h2 className="font-serif text-2xl md:text-3xl text-brand-merlot mb-4">
                 Ready to Request an Appointment?
               </h2>
@@ -107,7 +107,7 @@ export default function ContactPageClient() {
                             href={GOOGLE_MAPS_PLACE_URL}
                             variant="brand-primary"
                             size="lg"
-                            className="h-auto whitespace-normal px-6"
+                            className="h-auto whitespace-normal px-4 sm:px-6"
                             target="_blank"
                             rel="noopener noreferrer"
                             icon={<Navigation />}
@@ -118,7 +118,7 @@ export default function ContactPageClient() {
                             href={APPLE_MAPS_URL}
                             variant="brand-outline"
                             size="lg"
-                            className="h-auto whitespace-normal px-6"
+                            className="h-auto whitespace-normal px-4 sm:px-6"
                             target="_blank"
                             rel="noopener noreferrer"
                           >
@@ -178,15 +178,15 @@ export default function ContactPageClient() {
                 <Card className={cardClassName}>
                   <h2 className={cardHeadingClassName}>Office Hours</h2>
                   <ul className="space-y-3">
-                    <li className="flex justify-between items-center gap-4 py-2 border-b border-brand-cream">
+                    <li className="flex flex-wrap justify-between items-center gap-x-4 py-2 border-b border-brand-rose-beige/25">
                       <span className="font-medium text-brand-dark-text">Monday - Thursday</span>
                       <span className="text-brand-dark-text/90">8:00 AM - 5:00 PM</span>
                     </li>
-                    <li className="flex justify-between items-center gap-4 py-2 border-b border-brand-cream">
+                    <li className="flex flex-wrap justify-between items-center gap-x-4 py-2 border-b border-brand-rose-beige/25">
                       <span className="font-medium text-brand-dark-text">Friday</span>
                       <span className="text-brand-dark-text/80">Closed</span>
                     </li>
-                    <li className="flex justify-between items-center gap-4 py-2">
+                    <li className="flex flex-wrap justify-between items-center gap-x-4 py-2">
                       <span className="font-medium text-brand-dark-text">Saturday - Sunday</span>
                       <span className="text-brand-dark-text/80">Closed</span>
                     </li>
@@ -215,7 +215,7 @@ export default function ContactPageClient() {
 
           <div className="mt-12 space-y-12">
             <FadeInSection>
-              <Card className="bg-white p-8 md:p-10 max-w-4xl mx-auto rounded-sm shadow-lg border-t-4 border-brand-rose-beige text-center">
+              <Card className="bg-white p-6 md:p-10 rounded-sm shadow-lg border-t-4 border-brand-rose-beige text-center">
                 <h2 className="font-serif text-2xl md:text-3xl text-brand-merlot mb-4">
                   Questions About CBCT or 3D Dental Imaging?
                 </h2>

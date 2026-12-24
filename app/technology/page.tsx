@@ -87,8 +87,8 @@ export default function TechnologyPage() {
           <div className="mx-auto grid max-w-4xl gap-8 md:grid-cols-2">
             {technologies.map((tech) => (
               <Card key={tech.name} className="bg-white shadow-lg flex flex-col">
-                <CardHeader className="flex-row items-center space-x-4 pb-4">
-                  <div className="p-3 rounded-full bg-brand-cream text-brand-merlot">{tech.icon}</div>
+                <CardHeader className="flex-row items-center gap-4 space-y-0 pb-4">
+                  <div className="shrink-0 p-3 rounded-full bg-brand-cream text-brand-merlot">{tech.icon}</div>
                   <CardTitle className="font-serif text-2xl text-brand-merlot">{tech.name}</CardTitle>
                 </CardHeader>
                 <CardContent className="flex-grow">

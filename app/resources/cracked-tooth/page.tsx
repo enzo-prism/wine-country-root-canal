@@ -1,12 +1,13 @@
 import Link from "next/link"
 import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
-import { PageShell } from "@/components/page-shell"
+import { PAGE_COLUMN_CLASS, PageShell } from "@/components/page-shell"
 import { OnThisPage } from "@/components/on-this-page"
 import { AppointmentCta } from "@/components/appointment-cta"
 import { FadeInSection } from "@/components/fade-in-section"
 import { FaqDetailsList } from "@/components/faq-details"
 import { MedicalReviewByline } from "@/components/reviewed-by"
+import { RelatedLinks } from "@/components/related-links"
 import { buildMetadata } from "@/lib/seo"
 import { Activity, AlertTriangle, ScanSearch, Stethoscope, ThermometerSnowflake, Wrench } from "lucide-react"
 import { PageSchema } from "@/components/page-schema"
@@ -104,7 +105,7 @@ export default function CrackedToothPage() {
           { name: "Cracked Tooth", href: "/resources/cracked-tooth" },
         ]}
       >
-        <div className="container mx-auto px-4 md:px-6 space-y-12 md:space-y-20">
+        <div className={`${PAGE_COLUMN_CLASS} space-y-12 md:space-y-20`}>
           <MedicalReviewByline path="/resources/cracked-tooth" />
 
           <OnThisPage
@@ -137,7 +138,7 @@ export default function CrackedToothPage() {
           </FadeInSection>
 
           {/* Caveat */}
-          <FadeInSection className="max-w-3xl mx-auto">
+          <FadeInSection>
             <div className="bg-white shadow-sm p-5 md:p-6 rounded-sm border-l-4 border-brand-rose-beige">
               <p className="text-sm sm:text-base text-brand-dark-text/80">
                 This information is educational and does not replace individualized dental advice. If you have ongoing
@@ -175,38 +176,30 @@ export default function CrackedToothPage() {
               Symptoms vary from person to person, and they are frequently intermittent. Some of the more common
               experiences include:
             </p>
-            <div className="grid md:grid-cols-2 gap-8">
-              <div>
-                <ul className="space-y-3">
-                  <li className="flex items-start">
-                    <Activity className="w-5 h-5 text-brand-merlot mr-3 mt-1 shrink-0" />
-                    <span className="text-brand-dark-text/80">
-                      Sharp pain when chewing, often most noticeable as biting pressure is released
-                    </span>
-                  </li>
-                  <li className="flex items-start">
-                    <ThermometerSnowflake className="w-5 h-5 text-brand-merlot mr-3 mt-1 shrink-0" />
-                    <span className="text-brand-dark-text/80">
-                      Sensitivity to hot, cold, or sweet foods and drinks
-                    </span>
-                  </li>
-                </ul>
-              </div>
-              <div>
-                <ul className="space-y-3">
-                  <li className="flex items-start">
-                    <Activity className="w-5 h-5 text-brand-merlot mr-3 mt-1 shrink-0" />
-                    <span className="text-brand-dark-text/80">Pain that comes and goes rather than staying constant</span>
-                  </li>
-                  <li className="flex items-start">
-                    <AlertTriangle className="w-5 h-5 text-brand-merlot mr-3 mt-1 shrink-0" />
-                    <span className="text-brand-dark-text/80">
-                      Discomfort that is hard to pinpoint to a specific tooth
-                    </span>
-                  </li>
-                </ul>
-              </div>
-            </div>
+            <ul className="grid gap-x-8 gap-y-3 md:grid-cols-2">
+              <li className="flex items-start">
+                <Activity className="w-5 h-5 text-brand-merlot mr-3 mt-1 shrink-0" />
+                <span className="text-brand-dark-text/80">
+                  Sharp pain when chewing, often most noticeable as biting pressure is released
+                </span>
+              </li>
+              <li className="flex items-start">
+                <ThermometerSnowflake className="w-5 h-5 text-brand-merlot mr-3 mt-1 shrink-0" />
+                <span className="text-brand-dark-text/80">
+                  Sensitivity to hot, cold, or sweet foods and drinks
+                </span>
+              </li>
+              <li className="flex items-start">
+                <Activity className="w-5 h-5 text-brand-merlot mr-3 mt-1 shrink-0" />
+                <span className="text-brand-dark-text/80">Pain that comes and goes rather than staying constant</span>
+              </li>
+              <li className="flex items-start">
+                <AlertTriangle className="w-5 h-5 text-brand-merlot mr-3 mt-1 shrink-0" />
+                <span className="text-brand-dark-text/80">
+                  Discomfort that is hard to pinpoint to a specific tooth
+                </span>
+              </li>
+            </ul>
             <p className="text-sm text-brand-dark-text/80 max-w-3xl mt-8">
               These symptoms do not always mean a tooth is cracked, and some cracks cause little pain, but they are
               worth having evaluated. You can also{" "}
@@ -219,7 +212,7 @@ export default function CrackedToothPage() {
 
           {/* Why hard to find + how evaluated */}
           <FadeInSection className="grid md:grid-cols-2 gap-8">
-            <div className="bg-brand-cream p-6 md:p-8 rounded-sm shadow-lg">
+            <div className="border border-brand-rose-beige/20 bg-brand-cream p-6 md:p-8 rounded-sm shadow-lg">
               <ScanSearch className="w-10 h-10 text-brand-merlot mb-4" />
               <h3 className="font-serif text-xl md:text-2xl text-brand-merlot mb-3">Why cracks are hard to find</h3>
               <p className="text-brand-dark-text/80">
@@ -228,7 +221,7 @@ export default function CrackedToothPage() {
                 tend to be intermittent, which makes both the tooth and the cause harder to identify with certainty.
               </p>
             </div>
-            <div className="bg-brand-cream p-6 md:p-8 rounded-sm shadow-lg">
+            <div className="border border-brand-rose-beige/20 bg-brand-cream p-6 md:p-8 rounded-sm shadow-lg">
               <Stethoscope className="w-10 h-10 text-brand-merlot mb-4" />
               <h3 className="font-serif text-xl md:text-2xl text-brand-merlot mb-3">How an endodontist evaluates</h3>
               <p className="text-brand-dark-text/80">
@@ -254,7 +247,7 @@ export default function CrackedToothPage() {
             <h2 id="cracked-tooth-syndrome" className="scroll-mt-24 font-serif text-2xl sm:text-3xl text-brand-merlot mb-4">
               What Is Cracked Tooth Syndrome?
             </h2>
-            <p className="text-base sm:text-lg text-brand-dark-text/80 text-center">
+            <p className="text-base sm:text-lg text-brand-dark-text/80">
               Cracked tooth syndrome generally describes symptomatic cracks that have not fully separated the tooth
               into pieces. Because the crack can flex open and closed with chewing, it tends to produce the classic
               on-and-off pain, particularly when releasing a bite, along with sensitivity that is difficult to
@@ -265,10 +258,8 @@ export default function CrackedToothPage() {
 
           {/* Treatment */}
           <FadeInSection className="bg-white p-6 sm:p-8 md:p-12 rounded-sm shadow-xl">
-            <div className="max-w-3xl mx-auto">
-              <div className="flex justify-center mb-4">
-                <Wrench className="w-10 h-10 text-brand-merlot" />
-              </div>
+            <div className="max-w-3xl">
+              <Wrench className="mb-4 h-10 w-10 text-brand-merlot" aria-hidden="true" />
               <h2 id="treatment" className="scroll-mt-24 font-serif text-2xl sm:text-3xl text-brand-merlot mb-6">
                 How Cracked Teeth Are Treated
               </h2>
@@ -322,8 +313,8 @@ export default function CrackedToothPage() {
           </FadeInSection>
 
           {/* Sources */}
-          <FadeInSection className="max-w-3xl mx-auto">
-            <div className="bg-white p-5 md:p-6 rounded-sm shadow-sm border-l-4 border-brand-cream">
+          <FadeInSection>
+            <div className="bg-white p-5 md:p-6 rounded-sm shadow-sm border-l-4 border-brand-rose-beige">
               <h2 className="font-serif text-lg md:text-xl text-brand-merlot mb-2">Source</h2>
               <p className="text-sm text-brand-dark-text/80">
                 This page draws on the American Association of Endodontists’ patient guidance:{" "}
@@ -349,15 +340,13 @@ export default function CrackedToothPage() {
               analyticsLocation="cracked_tooth_primary_cta"
               showVisitLink
             />
-            <p className="mt-6 text-center text-sm sm:text-base text-brand-dark-text/80">
-              <Link href="/resources" className="text-brand-merlot hover:text-brand-rose-beige underline">
-                More patient resources
-              </Link>
-              <span aria-hidden="true" className="mx-2 text-brand-dark-text/40">•</span>
-              <Link href="/contact" className="text-brand-merlot hover:text-brand-rose-beige underline">
-                Contact our Santa Rosa office
-              </Link>
-            </p>
+            <RelatedLinks
+              className="mt-4 justify-center"
+              links={[
+                { href: "/resources", label: "More patient resources" },
+                { href: "/contact", label: "Contact our Santa Rosa office" },
+              ]}
+            />
           </FadeInSection>
         </div>
       </PageShell>

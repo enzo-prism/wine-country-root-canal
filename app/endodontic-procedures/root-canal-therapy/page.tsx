@@ -2,7 +2,7 @@ import { FadeInSection } from "@/components/fade-in-section"
 import { LinkButton } from "@/components/ui/link-button"
 import { EducationalVideos } from "@/components/educational-videos"
 import { ServicePageLayout } from "@/components/service-page/service-page-layout"
-import { DollarSign, Smile, ShieldCheck } from "lucide-react"
+import { AlertTriangle, DollarSign, RefreshCw, ShieldCheck, Smile, Stethoscope } from "lucide-react"
 import Link from "next/link"
 import { PatientEducationNote } from "@/components/patient-education-note"
 import { analyticsAttributes, analyticsEvents } from "@/lib/analytics"
@@ -180,7 +180,7 @@ export default function RootCanalTherapyPage() {
   const onThisPage: OnThisPageItem[] = [
     { id: "what-is-root-canal-therapy", label: "What is root canal therapy?" },
     { id: "patient-reviews", label: "Patient reviews" },
-    { id: "why-see-an-endodontist", label: "Why see an endodontist", isNew: true },
+    { id: "why-see-an-endodontist", label: "Why see an endodontist" },
     { id: "when-you-need-it", label: "When you need it" },
     { id: "success-and-cost", label: "Saving your tooth & cost" },
     { id: "faq", label: "Frequently asked questions" },
@@ -285,22 +285,22 @@ export default function RootCanalTherapyPage() {
             <div className="grid gap-8 md:grid-cols-2">
               <div>
                 <h3 className="mb-4 font-serif text-xl text-brand-dark-text">Common Causes:</h3>
-                <ul className="space-y-2 text-brand-dark-text/80">
-                  <li>• Deep decay that has reached the tooth’s pulp</li>
-                  <li>• Repeated dental procedures on the tooth</li>
-                  <li>• Large fillings that compromise tooth structure</li>
-                  <li>• Crack or chip in the tooth</li>
-                  <li>• Trauma to the face that damages the nerve</li>
+                <ul className="list-disc pl-5 marker:text-brand-rose-beige space-y-2 text-brand-dark-text/80">
+                  <li>Deep decay that has reached the tooth’s pulp</li>
+                  <li>Repeated dental procedures on the tooth</li>
+                  <li>Large fillings that compromise tooth structure</li>
+                  <li>Crack or chip in the tooth</li>
+                  <li>Trauma to the face that damages the nerve</li>
                 </ul>
               </div>
               <div>
                 <h3 className="mb-4 font-serif text-xl text-brand-dark-text">Warning Signs:</h3>
-                <ul className="space-y-2 text-brand-dark-text/80">
-                  <li>• Severe toothache when chewing or applying pressure</li>
-                  <li>• Prolonged sensitivity to hot or cold temperatures</li>
-                  <li>• Discoloration of the tooth</li>
-                  <li>• Swelling and tenderness in nearby gums</li>
-                  <li>• A persistent or recurring pimple on the gums</li>
+                <ul className="list-disc pl-5 marker:text-brand-rose-beige space-y-2 text-brand-dark-text/80">
+                  <li>Severe toothache when chewing or applying pressure</li>
+                  <li>Prolonged sensitivity to hot or cold temperatures</li>
+                  <li>Discoloration of the tooth</li>
+                  <li>Swelling and tenderness in nearby gums</li>
+                  <li>A persistent or recurring pimple on the gums</li>
                 </ul>
               </div>
             </div>
@@ -430,32 +430,32 @@ export default function RootCanalTherapyPage() {
             </section>
           </FadeInSection>
 
-          <FadeInSection className="rounded-sm bg-white p-8 shadow-lg">
-            <h2 className="mb-6 font-serif text-[1.75rem] leading-[34px] text-brand-merlot sm:text-3xl">Learn More About Your Treatment</h2>
-            <div className="grid gap-6 md:grid-cols-3">
+          <FadeInSection className="rounded-sm bg-white p-4 shadow-lg sm:p-8">
+            <h2 className="mb-4 px-4 pt-2 font-serif text-[1.75rem] leading-[34px] text-brand-merlot sm:text-3xl">Learn More About Your Treatment</h2>
+            <div className="grid gap-2 md:grid-cols-3 md:gap-6">
               <Link
                 href="/endodontic-procedures/signs-symptoms"
-                className="rounded-sm p-4 text-center transition-colors hover:bg-brand-cream"
+                className="rounded-sm p-4 transition-colors hover:bg-brand-cream"
               >
-                <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-brand-merlot text-white">
-                  !
+                <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-brand-merlot text-white">
+                  <AlertTriangle className="h-6 w-6" aria-hidden="true" />
                 </div>
                 <h3 className="mb-2 font-semibold text-brand-dark-text">Signs & Symptoms</h3>
                 <p className="text-sm text-brand-dark-text/80">Recognize when you need treatment</p>
               </Link>
-              <Link href="/about" className="rounded-sm p-4 text-center transition-colors hover:bg-brand-cream">
-                <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-brand-merlot text-white">
-                  ?
+              <Link href="/about" className="rounded-sm p-4 transition-colors hover:bg-brand-cream">
+                <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-brand-merlot text-white">
+                  <Stethoscope className="h-6 w-6" aria-hidden="true" />
                 </div>
                 <h3 className="mb-2 font-semibold text-brand-dark-text">About Dr. Anderson</h3>
                 <p className="text-sm text-brand-dark-text/80">Meet your endodontic specialist</p>
               </Link>
               <Link
                 href="/endodontic-procedures/retreatment"
-                className="rounded-sm p-4 text-center transition-colors hover:bg-brand-cream"
+                className="rounded-sm p-4 transition-colors hover:bg-brand-cream"
               >
-                <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-brand-merlot text-white">
-                  ↻
+                <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-brand-merlot text-white">
+                  <RefreshCw className="h-6 w-6" aria-hidden="true" />
                 </div>
                 <h3 className="mb-2 font-semibold text-brand-dark-text">Retreatment</h3>
                 <p className="text-sm text-brand-dark-text/80">When additional treatment is needed</p>

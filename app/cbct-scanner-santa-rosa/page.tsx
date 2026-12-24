@@ -8,6 +8,7 @@ import { FadeInSection } from "@/components/fade-in-section"
 import { FaqDetailsList } from "@/components/faq-details"
 import { analyticsAttributes, analyticsEvents } from "@/lib/analytics"
 import { ArrowRight, CheckCircle2, MapPin, ScanSearch, ShieldCheck, Stethoscope } from "lucide-react"
+import { RelatedLinks } from "@/components/related-links"
 import { buildMetadata } from "@/lib/seo"
 import { PageSchema } from "@/components/page-schema"
 
@@ -186,7 +187,7 @@ export default function CbctScannerSantaRosaPage() {
             </FadeInSection>
 
             <FadeInSection className="grid md:grid-cols-2 gap-8">
-              <div className="bg-brand-cream p-6 md:p-8 rounded-sm shadow-lg">
+              <div className="border border-brand-rose-beige/20 bg-brand-cream p-6 md:p-8 rounded-sm shadow-lg">
                 <ScanSearch className="w-10 h-10 text-brand-merlot mb-4" />
                 <h3 className="font-serif text-xl md:text-2xl text-brand-merlot mb-3">
                   Why an endodontist may use CBCT
@@ -201,7 +202,7 @@ export default function CbctScannerSantaRosaPage() {
                   radiographs are often sufficient, but some cases benefit from more detailed imaging.
                 </p>
               </div>
-              <div className="bg-brand-cream p-6 md:p-8 rounded-sm shadow-lg">
+              <div className="border border-brand-rose-beige/20 bg-brand-cream p-6 md:p-8 rounded-sm shadow-lg">
                 <ShieldCheck className="w-10 h-10 text-brand-merlot mb-4" />
                 <h3 className="font-serif text-xl md:text-2xl text-brand-merlot mb-3">Used when indicated, not routinely</h3>
                 <p className="text-brand-dark-text/80">
@@ -229,44 +230,36 @@ export default function CbctScannerSantaRosaPage() {
               <h2 id="what-cbct-evaluates" className="scroll-mt-24 font-serif text-2xl sm:text-3xl text-brand-merlot mb-6">
                 What CBCT can help us evaluate
               </h2>
-              <div className="grid md:grid-cols-2 gap-8">
-                <div>
-                  <ul className="space-y-3">
-                    <li className="flex items-start">
-                      <CheckCircle2 className="w-5 h-5 text-brand-merlot mr-3 mt-1 shrink-0" />
-                      <span className="text-brand-dark-text/80">Root anatomy that is difficult to interpret on a two-dimensional image</span>
-                    </li>
-                    <li className="flex items-start">
-                      <CheckCircle2 className="w-5 h-5 text-brand-merlot mr-3 mt-1 shrink-0" />
-                      <span className="text-brand-dark-text/80">Findings related to persistent symptoms after prior treatment</span>
-                    </li>
-                    <li className="flex items-start">
-                      <CheckCircle2 className="w-5 h-5 text-brand-merlot mr-3 mt-1 shrink-0" />
-                      <span className="text-brand-dark-text/80">Bone and root-end changes that may influence surgical planning</span>
-                    </li>
-                  </ul>
-                </div>
-                <div>
-                  <ul className="space-y-3">
-                    <li className="flex items-start">
-                      <CheckCircle2 className="w-5 h-5 text-brand-merlot mr-3 mt-1 shrink-0" />
-                      <span className="text-brand-dark-text/80">Tooth structure and surrounding anatomy in selected trauma cases</span>
-                    </li>
-                    <li className="flex items-start">
-                      <CheckCircle2 className="w-5 h-5 text-brand-merlot mr-3 mt-1 shrink-0" />
-                      <span className="text-brand-dark-text/80">Possible complications that affect whether retreatment or surgery is the better path</span>
-                    </li>
-                    <li className="flex items-start">
-                      <CheckCircle2 className="w-5 h-5 text-brand-merlot mr-3 mt-1 shrink-0" />
-                      <span className="text-brand-dark-text/80">The relationship of a tooth to nearby structures before an apicoectomy or other focused care</span>
-                    </li>
-                  </ul>
-                </div>
-              </div>
+              <ul className="grid gap-x-8 gap-y-3 md:grid-cols-2">
+                <li className="flex items-start">
+                  <CheckCircle2 className="w-5 h-5 text-brand-merlot mr-3 mt-1 shrink-0" />
+                  <span className="text-brand-dark-text/80">Root anatomy that is difficult to interpret on a two-dimensional image</span>
+                </li>
+                <li className="flex items-start">
+                  <CheckCircle2 className="w-5 h-5 text-brand-merlot mr-3 mt-1 shrink-0" />
+                  <span className="text-brand-dark-text/80">Findings related to persistent symptoms after prior treatment</span>
+                </li>
+                <li className="flex items-start">
+                  <CheckCircle2 className="w-5 h-5 text-brand-merlot mr-3 mt-1 shrink-0" />
+                  <span className="text-brand-dark-text/80">Bone and root-end changes that may influence surgical planning</span>
+                </li>
+                <li className="flex items-start">
+                  <CheckCircle2 className="w-5 h-5 text-brand-merlot mr-3 mt-1 shrink-0" />
+                  <span className="text-brand-dark-text/80">Tooth structure and surrounding anatomy in selected trauma cases</span>
+                </li>
+                <li className="flex items-start">
+                  <CheckCircle2 className="w-5 h-5 text-brand-merlot mr-3 mt-1 shrink-0" />
+                  <span className="text-brand-dark-text/80">Possible complications that affect whether retreatment or surgery is the better path</span>
+                </li>
+                <li className="flex items-start">
+                  <CheckCircle2 className="w-5 h-5 text-brand-merlot mr-3 mt-1 shrink-0" />
+                  <span className="text-brand-dark-text/80">The relationship of a tooth to nearby structures before an apicoectomy or other focused care</span>
+                </li>
+              </ul>
             </FadeInSection>
 
             <FadeInSection className="grid md:grid-cols-2 gap-8">
-              <div className="bg-brand-cream p-6 md:p-8 rounded-sm shadow-lg">
+              <div className="border border-brand-rose-beige/20 bg-brand-cream p-6 md:p-8 rounded-sm shadow-lg">
                 <ShieldCheck className="w-10 h-10 text-brand-merlot mb-4" />
                 <h3 className="font-serif text-xl md:text-2xl text-brand-merlot mb-3">Safety and radiation considerations</h3>
                 <p className="text-brand-dark-text/80 mb-4">
@@ -279,7 +272,7 @@ export default function CbctScannerSantaRosaPage() {
                   helpful in your case.
                 </p>
               </div>
-              <div className="bg-brand-cream p-6 md:p-8 rounded-sm shadow-lg">
+              <div className="border border-brand-rose-beige/20 bg-brand-cream p-6 md:p-8 rounded-sm shadow-lg">
                 <Stethoscope className="w-10 h-10 text-brand-merlot mb-4" />
                 <h3 className="font-serif text-xl md:text-2xl text-brand-merlot mb-3">What patients can expect</h3>
                 <p className="text-brand-dark-text/80 mb-4">
@@ -330,47 +323,35 @@ export default function CbctScannerSantaRosaPage() {
               <h2 id="related-care" className="scroll-mt-24 font-serif text-xl md:text-2xl text-brand-merlot mb-4">
                 Related care that may involve CBCT-informed planning
               </h2>
-              <div className="flex flex-wrap gap-4 text-sm md:text-base">
-                <Link
-                  href="/endodontic-procedures/root-canal-therapy"
-                  className="text-brand-merlot hover:text-brand-rose-beige underline"
-                  {...analyticsAttributes(analyticsEvents.cbctContentClick, "cbct_page_related_root_canal")}
-                >
-                  Root Canal Therapy
-                </Link>
-                <span className="text-brand-dark-text/40">•</span>
-                <Link
-                  href="/endodontic-procedures/retreatment"
-                  className="text-brand-merlot hover:text-brand-rose-beige underline"
-                  {...analyticsAttributes(analyticsEvents.cbctContentClick, "cbct_page_related_retreatment")}
-                >
-                  Root Canal Retreatment
-                </Link>
-                <span className="text-brand-dark-text/40">•</span>
-                <Link
-                  href="/endodontic-procedures/apicoectomy"
-                  className="text-brand-merlot hover:text-brand-rose-beige underline"
-                  {...analyticsAttributes(analyticsEvents.cbctContentClick, "cbct_page_related_apicoectomy")}
-                >
-                  Apicoectomy
-                </Link>
-                <span className="text-brand-dark-text/40">•</span>
-                <Link
-                  href="/resources/cracked-tooth"
-                  className="text-brand-merlot hover:text-brand-rose-beige underline"
-                  {...analyticsAttributes(analyticsEvents.cbctContentClick, "cbct_page_related_cracked_tooth")}
-                >
-                  Cracked Tooth
-                </Link>
-                <span className="text-brand-dark-text/40">•</span>
-                <Link
-                  href="/dentists"
-                  className="text-brand-merlot hover:text-brand-rose-beige underline"
-                  {...analyticsAttributes(analyticsEvents.cbctContentClick, "cbct_page_related_dentists")}
-                >
-                  Information for Referring Dentists
-                </Link>
-              </div>
+              <RelatedLinks
+                links={[
+                  {
+                    href: "/endodontic-procedures/root-canal-therapy",
+                    label: "Root Canal Therapy",
+                    analytics: analyticsAttributes(analyticsEvents.cbctContentClick, "cbct_page_related_root_canal"),
+                  },
+                  {
+                    href: "/endodontic-procedures/retreatment",
+                    label: "Root Canal Retreatment",
+                    analytics: analyticsAttributes(analyticsEvents.cbctContentClick, "cbct_page_related_retreatment"),
+                  },
+                  {
+                    href: "/endodontic-procedures/apicoectomy",
+                    label: "Apicoectomy",
+                    analytics: analyticsAttributes(analyticsEvents.cbctContentClick, "cbct_page_related_apicoectomy"),
+                  },
+                  {
+                    href: "/resources/cracked-tooth",
+                    label: "Cracked Tooth",
+                    analytics: analyticsAttributes(analyticsEvents.cbctContentClick, "cbct_page_related_cracked_tooth"),
+                  },
+                  {
+                    href: "/dentists",
+                    label: "Information for Referring Dentists",
+                    analytics: analyticsAttributes(analyticsEvents.cbctContentClick, "cbct_page_related_dentists"),
+                  },
+                ]}
+              />
             </FadeInSection>
 
             <FadeInSection className="bg-white p-6 md:p-8 rounded-sm shadow-lg">
@@ -382,7 +363,7 @@ export default function CbctScannerSantaRosaPage() {
               </p>
               <ul className="space-y-4">
                 {sourceLinks.map((source) => (
-                  <li key={source.href} className="border-l-4 border-brand-cream pl-4">
+                  <li key={source.href} className="border-l-4 border-brand-rose-beige/40 pl-4">
                     <a
                       href={source.href}
                       target="_blank"

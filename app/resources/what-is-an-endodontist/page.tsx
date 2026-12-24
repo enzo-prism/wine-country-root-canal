@@ -1,6 +1,6 @@
 import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
-import { PageShell } from "@/components/page-shell"
+import { PAGE_COLUMN_CLASS, PageShell } from "@/components/page-shell"
 import { OnThisPage } from "@/components/on-this-page"
 import { AppointmentCta } from "@/components/appointment-cta"
 import { FadeInSection } from "@/components/fade-in-section"
@@ -72,7 +72,7 @@ export default function WhatIsAnEndodontistPage() {
           { name: "What Is an Endodontist", href: "/resources/what-is-an-endodontist" },
         ]}
       >
-        <div className="container mx-auto px-4 md:px-6 space-y-12 md:space-y-20">
+        <div className={`${PAGE_COLUMN_CLASS} space-y-12 md:space-y-20`}>
           {/* Medical review byline */}
           <FadeInSection>
             <MedicalReviewByline path="/resources/what-is-an-endodontist" />
@@ -91,7 +91,7 @@ export default function WhatIsAnEndodontistPage() {
 
           {/* Definition / Overview */}
           <FadeInSection>
-            <div className="max-w-3xl mx-auto">
+            <div className="max-w-3xl">
               <h2 id="a-specialist" className="scroll-mt-24 font-serif text-2xl sm:text-3xl text-brand-merlot mb-4">
                 A Specialist in the Inside of Your Tooth
               </h2>
@@ -138,40 +138,40 @@ export default function WhatIsAnEndodontistPage() {
 
           {/* What they do */}
           <FadeInSection>
-            <div className="max-w-3xl mx-auto">
+            <div className="max-w-3xl">
               <h2 id="what-endodontists-do" className="scroll-mt-24 font-serif text-2xl sm:text-3xl text-brand-merlot mb-4">
                 What Does an Endodontist Do?
               </h2>
               <div className="text-base sm:text-lg text-brand-dark-text/80 space-y-4">
                 <p>Endodontists perform a focused set of procedures aimed at relieving pain and preserving natural teeth:</p>
-                <ul className="space-y-2 pl-1">
+                <ul className="list-disc pl-5 marker:text-brand-rose-beige space-y-2">
                   <li>
-                    • <strong>Root canal therapy</strong> — removing infected or inflamed pulp, then cleaning, filling,
+                    <strong>Root canal therapy</strong> — removing infected or inflamed pulp, then cleaning, filling,
                     and sealing the canals.
                   </li>
                   <li>
-                    • <strong>Root canal retreatment</strong> —{" "}
+                    <strong>Root canal retreatment</strong> —{" "}
                     <Link href="/endodontic-procedures/retreatment" className="text-brand-merlot hover:text-brand-rose-beige underline">
                       re-treating a tooth
                     </Link>{" "}
                     when a previous root canal has not fully healed.
                   </li>
                   <li>
-                    • <strong>Endodontic surgery</strong> — procedures such as an{" "}
+                    <strong>Endodontic surgery</strong> — procedures such as an{" "}
                     <Link href="/endodontic-procedures/apicoectomy" className="text-brand-merlot hover:text-brand-rose-beige underline">
                       apicoectomy
                     </Link>
                     , which treats the tip of the root when a standard root canal isn&rsquo;t enough.
                   </li>
                   <li>
-                    • <strong>Dental trauma and cracked teeth</strong> — caring for injured, dislodged, or{" "}
+                    <strong>Dental trauma and cracked teeth</strong> — caring for injured, dislodged, or{" "}
                     <Link href="/resources/cracked-tooth" className="text-brand-merlot hover:text-brand-rose-beige underline">
                       cracked teeth
                     </Link>
                     .
                   </li>
                   <li>
-                    • <strong>Diagnosing difficult tooth pain</strong> — pinpointing the source of pain when it isn&rsquo;t obvious.
+                    <strong>Diagnosing difficult tooth pain</strong> — pinpointing the source of pain when it isn&rsquo;t obvious.
                   </li>
                 </ul>
                 <p>
@@ -192,7 +192,7 @@ export default function WhatIsAnEndodontistPage() {
 
           {/* Endodontist vs general dentist */}
           <FadeInSection className="grid md:grid-cols-2 gap-8">
-            <div className="bg-brand-cream p-6 md:p-8 rounded-sm shadow-lg">
+            <div className="border border-brand-rose-beige/20 bg-brand-cream p-6 md:p-8 rounded-sm shadow-lg">
               <Stethoscope className="w-10 h-10 text-brand-merlot mb-3" />
               <h2 id="vs-general-dentist" className="scroll-mt-24 font-serif text-xl md:text-2xl text-brand-merlot mb-3">Endodontist vs. General Dentist</h2>
               <p className="text-brand-dark-text/80">
@@ -202,7 +202,7 @@ export default function WhatIsAnEndodontistPage() {
                 your general dentist or referred to a specialist depends on the individual situation.
               </p>
             </div>
-            <div className="bg-brand-cream p-6 md:p-8 rounded-sm shadow-lg">
+            <div className="border border-brand-rose-beige/20 bg-brand-cream p-6 md:p-8 rounded-sm shadow-lg">
               <Users className="w-10 h-10 text-brand-merlot mb-3" />
               <h2 id="why-referred" className="scroll-mt-24 font-serif text-xl md:text-2xl text-brand-merlot mb-3">Why You Might Be Referred</h2>
               <p className="text-brand-dark-text/80">
@@ -256,8 +256,8 @@ export default function WhatIsAnEndodontistPage() {
           </FadeInSection>
 
           {/* Related Links */}
-          <FadeInSection className="bg-white p-8 rounded-sm shadow-lg">
-            <h2 className="font-serif text-2xl text-brand-merlot mb-6">Learn More</h2>
+          <FadeInSection className="bg-white p-4 sm:p-8 rounded-sm shadow-lg">
+            <h2 className="px-4 pt-2 font-serif text-2xl text-brand-merlot mb-4 sm:mb-6 sm:pt-0">Learn More</h2>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
               <Link href="/about" className="p-4 hover:bg-brand-cream rounded-sm transition-colors">
                 <h3 className="font-semibold text-brand-dark-text mb-1">About Dr. Anderson</h3>

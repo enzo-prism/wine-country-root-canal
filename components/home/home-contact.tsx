@@ -59,7 +59,7 @@ export function HomeContact() {
               </LinkButton>
             </div>
 
-            <address className="mt-10 grid gap-4 border-t border-brand-merlot/15 pt-8 not-italic text-brand-dark-text/90 sm:grid-cols-2">
+            <address className="mt-10 grid gap-4 border-t border-brand-merlot/15 pt-8 not-italic text-brand-dark-text/90 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
               <p className="flex items-start gap-3">
                 <MapPin aria-hidden="true" className="mt-1 h-5 w-5 shrink-0 text-brand-merlot" />
                 <span>

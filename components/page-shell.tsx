@@ -25,6 +25,12 @@ interface PageShellProps {
   headerWidth?: "column" | "wide"
 }
 
+/**
+ * The centered 896px reading column the default header uses, plus the page gutters. Guides put their
+ * whole body in it so every section, card, and note shares the H1's left edge.
+ */
+export const PAGE_COLUMN_CLASS = "container mx-auto max-w-[59rem] px-4 md:px-6"
+
 const heroTitleClass = "font-serif text-4xl font-bold leading-[1.1] text-white sm:text-5xl"
 
 export function PageShell({

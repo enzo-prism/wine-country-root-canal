@@ -3,6 +3,7 @@ import { AlertTriangle, Target, Shield } from "lucide-react"
 import { FadeInSection } from "@/components/fade-in-section"
 import Link from "next/link"
 import { analyticsAttributes, analyticsEvents } from "@/lib/analytics"
+import { RelatedLinks } from "@/components/related-links"
 import { buildMetadata } from "@/lib/seo"
 import type { QuickAnswer } from "@/components/quick-answers"
 import type { OnThisPageItem } from "@/components/on-this-page"
@@ -89,7 +90,7 @@ export default function ApicoectomyPage() {
   const onThisPage: OnThisPageItem[] = [
     { id: "when-you-need-it", label: "When you might need it" },
     { id: "patient-reviews", label: "Patient reviews" },
-    { id: "why-see-an-endodontist", label: "Why see an endodontist", isNew: true },
+    { id: "why-see-an-endodontist", label: "Why see an endodontist" },
     { id: "the-procedure", label: "What to expect" },
     { id: "faq", label: "Frequently asked questions" },
     { id: "request-appointment", label: "Request an appointment" },
@@ -140,7 +141,7 @@ export default function ApicoectomyPage() {
                 An apicoectomy may be recommended when conventional root canal treatment hasn’t fully resolved the
                 problem or isn’t possible due to anatomical factors.
               </p>
-              <ul className="inline-block space-y-3 text-left text-base sm:text-lg">
+              <ul className="space-y-3 text-base sm:text-lg">
                 <li className="flex items-start">
                   <AlertTriangle aria-hidden="true" className="mr-3 mt-1 h-6 w-6 shrink-0 text-brand-rose-beige" />
                   Persistent infection after root canal treatment
@@ -166,7 +167,7 @@ export default function ApicoectomyPage() {
           </FadeInSection>
 
           <FadeInSection className="mx-auto max-w-4xl rounded-sm bg-white p-6 shadow-sm md:p-8">
-            <p className="text-center text-base text-brand-dark-text/80 sm:text-lg">
+            <p className="text-base text-brand-dark-text/80 sm:text-lg">
               Because root-end surgery often depends on a clear understanding of the tooth and nearby structures,{" "}
               <Link
                 href="/cbct-scanner-santa-rosa"
@@ -251,34 +252,15 @@ export default function ApicoectomyPage() {
             </div>
           </FadeInSection>
 
-          <FadeInSection className="rounded-sm bg-brand-cream/50 p-6 md:p-8">
+          <FadeInSection className="rounded-sm bg-white p-6 shadow-sm md:p-8">
             <h2 className="mb-4 font-serif text-xl text-brand-merlot md:text-2xl">Related Endodontic Procedures</h2>
-            <div className="flex flex-wrap gap-4">
-              <Link
-                href="/endodontic-procedures/root-canal-therapy"
-                className="text-sm text-brand-merlot underline hover:text-brand-dark-text md:text-base"
-              >
-                Root Canal Therapy
-              </Link>
-              <span aria-hidden="true" className="text-brand-merlot">
-                •
-              </span>
-              <Link
-                href="/endodontic-procedures/retreatment"
-                className="text-sm text-brand-merlot underline hover:text-brand-dark-text md:text-base"
-              >
-                Root Canal Retreatment
-              </Link>
-              <span aria-hidden="true" className="text-brand-merlot">
-                •
-              </span>
-              <Link
-                href="/endodontic-procedures/signs-symptoms"
-                className="text-sm text-brand-merlot underline hover:text-brand-dark-text md:text-base"
-              >
-                Signs & Symptoms
-              </Link>
-            </div>
+            <RelatedLinks
+              links={[
+                { href: "/endodontic-procedures/root-canal-therapy", label: "Root Canal Therapy" },
+                { href: "/endodontic-procedures/retreatment", label: "Root Canal Retreatment" },
+                { href: "/endodontic-procedures/signs-symptoms", label: "Signs & Symptoms" },
+              ]}
+            />
           </FadeInSection>
         </>
       }

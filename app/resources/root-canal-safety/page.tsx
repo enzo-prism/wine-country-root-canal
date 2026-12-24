@@ -2,12 +2,13 @@ import Link from "next/link"
 import { PatientEducationNote } from "@/components/patient-education-note"
 import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
-import { PageShell } from "@/components/page-shell"
+import { PAGE_COLUMN_CLASS, PageShell } from "@/components/page-shell"
 import { AppointmentCta } from "@/components/appointment-cta"
 import { FadeInSection } from "@/components/fade-in-section"
 import { LinkButton } from "@/components/ui/link-button"
 import { FaqDetailsList } from "@/components/faq-details"
 import { ShieldCheck, FileText, MessageCircleQuestion } from "lucide-react"
+import { RelatedLinks } from "@/components/related-links"
 import { buildMetadata } from "@/lib/seo"
 import { analyticsAttributes, analyticsEvents } from "@/lib/analytics"
 import {
@@ -87,7 +88,7 @@ export default function RootCanalSafetyPage() {
           { name: "Root Canal Safety", href: "/resources/root-canal-safety" },
         ]}
       >
-        <div className="container mx-auto px-4 md:px-6 space-y-12 md:space-y-20">
+        <div className={`${PAGE_COLUMN_CLASS} space-y-12 md:space-y-20`}>
           <PatientEducationNote />
           <FadeInSection>
             <div className="mx-auto max-w-4xl [&>p]:max-w-3xl">
@@ -125,7 +126,7 @@ export default function RootCanalSafetyPage() {
           </FadeInSection>
 
           <FadeInSection>
-            <section className="bg-brand-cream p-6 sm:p-8 md:p-10 rounded-sm shadow-xl" aria-labelledby="aae-resources-heading">
+            <section className="border border-brand-rose-beige/20 bg-brand-cream p-6 sm:p-8 md:p-10 rounded-sm shadow-xl" aria-labelledby="aae-resources-heading">
               <div className="max-w-4xl mx-auto">
                 <div className="mb-8 [&>p]:max-w-3xl">
                   <FileText className="w-10 h-10 text-brand-merlot mb-3" aria-hidden="true" />
@@ -173,7 +174,7 @@ export default function RootCanalSafetyPage() {
                     AAE Myths About Root Canals
                   </LinkButton>
                 </div>
-                <p className="text-sm text-brand-dark-text/80 mt-6 text-center">
+                <p className="text-sm text-brand-dark-text/80 mt-6">
                   These resources are educational and do not replace individualized medical or dental advice.
                 </p>
               </div>
@@ -212,15 +213,13 @@ export default function RootCanalSafetyPage() {
               analyticsLocation="root_canal_safety_primary_cta"
               showVisitLink
             />
-            <p className="mt-6 text-center text-sm sm:text-base text-brand-dark-text/80">
-              <Link href="/resources/what-is-an-endodontist" className="text-brand-merlot hover:text-brand-rose-beige underline">
-                What is an endodontist?
-              </Link>
-              <span aria-hidden="true" className="mx-2 text-brand-dark-text/40">•</span>
-              <Link href="/resources/root-canal-vs-extraction" className="text-brand-merlot hover:text-brand-rose-beige underline">
-                Saving the tooth vs. extraction
-              </Link>
-            </p>
+            <RelatedLinks
+              className="mt-4 justify-center"
+              links={[
+                { href: "/resources/what-is-an-endodontist", label: "What is an endodontist?" },
+                { href: "/resources/root-canal-vs-extraction", label: "Saving the tooth vs. extraction" },
+              ]}
+            />
           </FadeInSection>
         </div>
       </PageShell>

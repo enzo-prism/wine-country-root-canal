@@ -184,7 +184,7 @@ export default function Navbar() {
         isScrolled && "shadow-md",
       )}
     >
-      <div className="container mx-auto flex h-20 items-center justify-between gap-3 px-5 md:px-6 lg:gap-4">
+      <div className="container mx-auto flex h-20 items-center justify-between gap-3 px-4 md:px-6 lg:gap-4">
         <Link
           href="/"
           aria-current={current("/")}
@@ -296,7 +296,7 @@ export default function Navbar() {
               <Button
                 variant="outline"
                 size="icon"
-                className="border-brand-dark-text/50 bg-transparent text-brand-dark-text hover:bg-brand-rose-beige hover:text-brand-cream"
+                className="border-brand-dark-text/50 bg-transparent [&_svg]:size-6 text-brand-dark-text hover:bg-brand-rose-beige hover:text-brand-cream"
               >
                 <Menu className="h-6 w-6" />
                 <span className="sr-only">Toggle navigation menu</span>

@@ -162,7 +162,7 @@ export default function SignsSymptomsPage() {
   const onThisPage: OnThisPageItem[] = [
     { id: "when-to-seek-care", label: "When to seek care" },
     { id: "patient-reviews", label: "Patient reviews" },
-    { id: "why-see-an-endodontist", label: "Why see an endodontist", isNew: true },
+    { id: "why-see-an-endodontist", label: "Why see an endodontist" },
     { id: "warning-signs", label: "Common warning signs" },
     { id: "what-symptoms-mean", label: "What symptoms can mean" },
     { id: "seek-immediate-care", label: "When to seek immediate care" },
@@ -249,7 +249,7 @@ export default function SignsSymptomsPage() {
                 <div key={symptom.title} className="rounded-sm border-l-4 border-brand-rose-beige bg-white p-6 shadow-lg">
                   <div className="flex items-start">
                     <div
-                      className={`mr-4 flex h-12 w-12 items-center justify-center rounded-full ${
+                      className={`mr-4 flex h-12 w-12 shrink-0 items-center justify-center rounded-full ${
                         symptom.urgency === "high" ? "bg-brand-merlot text-white" : "bg-brand-cream text-brand-merlot"
                       }`}
                     >
@@ -322,9 +322,9 @@ export default function SignsSymptomsPage() {
             </div>
           </FadeInSection>
 
-          <FadeInSection className="rounded-sm border-l-4 border-brand-merlot bg-brand-cream p-8">
-            <h2 id="seek-immediate-care" className="mb-4 flex items-center scroll-mt-28 font-serif text-[1.75rem] leading-[34px] text-brand-merlot">
-              <AlertTriangle className="mr-2 h-6 w-6" />
+          <FadeInSection className="rounded-sm border-l-4 border-brand-merlot bg-brand-cream p-6 shadow-lg sm:p-8">
+            <h2 id="seek-immediate-care" className="mb-4 flex items-start gap-3 scroll-mt-28 font-serif text-[1.75rem] leading-[34px] text-brand-merlot">
+              <AlertTriangle className="mt-1 h-6 w-6 shrink-0" aria-hidden="true" />
               Seek Immediate Care If You Experience:
             </h2>
             <ul className="space-y-3">
@@ -345,18 +345,17 @@ export default function SignsSymptomsPage() {
               </Link>{" "}
               explains what to do before your visit, including how to handle a knocked-out or broken tooth.
             </p>
-            <div className="mt-6">
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <LinkButton
                 href={PRACTICE_PHONE_HREF}
                 variant="brand-primary"
                 size="lg"
-                className="mr-4"
                 analyticsEvent={analyticsEvents.phoneClick}
                 analyticsLocation="signs_symptoms_emergency"
               >
                 Call Now: {PRACTICE_PHONE_DISPLAY}
               </LinkButton>
-              <LinkButton href="/dental-emergencies" variant="outline">
+              <LinkButton href="/dental-emergencies" variant="brand-outline" size="lg">
                 Learn About Emergency Care
               </LinkButton>
             </div>
@@ -373,11 +372,11 @@ export default function SignsSymptomsPage() {
                   When bacteria enter the tooth through cracks, deep cavities, or trauma, they can infect the pulp
                   (nerve) inside the tooth. This leads to inflammation, pressure, and pain.
                 </p>
-                <ul className="space-y-2 text-sm text-brand-dark-text/80">
-                  <li>• Deep decay reaching the pulp</li>
-                  <li>• Cracked or chipped teeth</li>
-                  <li>• Repeated dental procedures</li>
-                  <li>• Trauma from accidents or sports</li>
+                <ul className="list-disc pl-5 marker:text-brand-rose-beige space-y-2 text-sm text-brand-dark-text/80">
+                  <li>Deep decay reaching the pulp</li>
+                  <li>Cracked or chipped teeth</li>
+                  <li>Repeated dental procedures</li>
+                  <li>Trauma from accidents or sports</li>
                 </ul>
               </div>
               <div>
@@ -386,11 +385,11 @@ export default function SignsSymptomsPage() {
                   Without treatment, the infection spreads, potentially forming an abscess at the root tip. This can
                   lead to bone loss and more serious complications.
                 </p>
-                <ul className="space-y-2 text-sm text-brand-dark-text/80">
-                  <li>• Abscess formation</li>
-                  <li>• Bone loss around the root</li>
-                  <li>• Spread of infection</li>
-                  <li>• Eventual tooth loss</li>
+                <ul className="list-disc pl-5 marker:text-brand-rose-beige space-y-2 text-sm text-brand-dark-text/80">
+                  <li>Abscess formation</li>
+                  <li>Bone loss around the root</li>
+                  <li>Spread of infection</li>
+                  <li>Eventual tooth loss</li>
                 </ul>
               </div>
             </div>
@@ -413,13 +412,13 @@ export default function SignsSymptomsPage() {
             </div>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {diagnosticSteps.map((step) => (
-                <div key={step.title} className="rounded-sm bg-brand-cream p-5 shadow-md">
+                <div key={step.title} className="rounded-sm border border-brand-rose-beige/20 bg-brand-cream p-5 shadow-md">
                   <h3 className="mb-2 font-serif text-lg text-brand-merlot">{step.title}</h3>
                   <p className="text-sm text-brand-dark-text/80 sm:text-base">{step.description}</p>
                 </div>
               ))}
             </div>
-            <p className="mx-auto mt-8 text-center text-base leading-[26px] text-brand-dark-text/80 sm:text-lg">
+            <p className="mt-8 text-base leading-[26px] text-brand-dark-text/80 sm:text-lg">
               Our office has an on-site{" "}
               <Link
                 href="/cbct-scanner-santa-rosa"
@@ -453,7 +452,7 @@ export default function SignsSymptomsPage() {
                 </li>
               ))}
             </ul>
-            <p className="mt-6 text-center text-sm text-brand-dark-text/80">
+            <p className="mt-6 text-sm text-brand-dark-text/80">
               This page is general patient education and does not replace an in-person exam or individualized dental
               or medical advice.
             </p>
