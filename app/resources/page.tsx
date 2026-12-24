@@ -48,7 +48,7 @@ export default function ResourcesPage() {
     },
     {
       title: "Root Canal Cost & Insurance",
-      description: "What affects the price, insurance, and financing.",
+      description: "What affects the price, how insurance applies, and what to ask.",
       icon: <DollarSign className="w-8 h-8" />,
       href: "/resources/root-canal-cost",
       color: "bg-brand-merlot",

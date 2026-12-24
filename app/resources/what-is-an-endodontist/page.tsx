@@ -13,9 +13,9 @@ import { analyticsAttributes, analyticsEvents } from "@/lib/analytics"
 import { PageSchema } from "@/components/page-schema"
 
 export const metadata = buildMetadata({
-  title: "What Is an Endodontist? | Wine Country Root Canal",
+  title: "What Is an Endodontist and What Do They Do? | Santa Rosa, CA",
   description:
-    "An endodontist is a dental specialist in root canals and tooth pulp. Learn how endodontists differ from general dentists and why you may be referred.",
+    "An endodontist is a dentist who specializes in root canals and tooth pain. See what endodontists do, how they differ from dentists, and why you may be referred.",
   path: "/resources/what-is-an-endodontist",
 })
 
@@ -82,7 +82,7 @@ export default function WhatIsAnEndodontistPage() {
             items={[
               { id: "a-specialist", label: "A specialist in the inside of your tooth" },
               { id: "extra-training", label: "Years of extra training" },
-              { id: "what-endodontists-do", label: "What endodontists do" },
+              { id: "what-endodontists-do", label: "What does an endodontist do?" },
               { id: "vs-general-dentist", label: "Endodontist vs. general dentist" },
               { id: "why-referred", label: "Why you might be referred" },
               { id: "faq", label: "Frequently asked questions" },
@@ -140,7 +140,7 @@ export default function WhatIsAnEndodontistPage() {
           <FadeInSection>
             <div className="max-w-3xl mx-auto">
               <h2 id="what-endodontists-do" className="scroll-mt-24 font-serif text-2xl sm:text-3xl text-brand-merlot mb-4">
-                What Endodontists Do
+                What Does an Endodontist Do?
               </h2>
               <div className="text-base sm:text-lg text-brand-dark-text/80 space-y-4">
                 <p>Endodontists perform a focused set of procedures aimed at relieving pain and preserving natural teeth:</p>

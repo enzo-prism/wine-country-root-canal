@@ -6,14 +6,14 @@
  * git history of each page's visible content; metadata-only edits do not count.
  */
 export const contentUpdates: Record<string, string> = {
-  "/": "2026-11-24",
+  "/": "2026-12-24",
   "/about": "2026-11-06",
   "/contact": "2026-11-08",
   "/dentists": "2026-11-20",
   "/accessibility": "2026-11-06",
   "/dental-emergencies": "2026-11-06",
   "/endodontic-procedures": "2026-11-06",
-  "/endodontic-procedures/root-canal-therapy": "2026-11-24",
+  "/endodontic-procedures/root-canal-therapy": "2026-12-24",
   "/endodontic-procedures/retreatment": "2026-11-08",
   "/endodontic-procedures/apicoectomy": "2026-11-08",
   "/endodontic-procedures/signs-symptoms": "2026-11-08",

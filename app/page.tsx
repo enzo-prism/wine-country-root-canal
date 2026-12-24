@@ -3,9 +3,9 @@ import { buildMetadata } from "@/lib/seo"
 import { PageSchema } from "@/components/page-schema"
 
 export const metadata = buildMetadata({
-  title: "Wine Country Root Canal | Endodontist in Santa Rosa, CA",
+  title: "Santa Rosa Endodontist & Root Canals | Wine Country Root Canal",
   description:
-    "Root canal specialist in Santa Rosa, CA. Dr. Craig Anderson provides gentle root canal therapy, retreatment, apicoectomy and urgent endodontic care.",
+    "Root canals in Santa Rosa, CA by Dr. Craig Anderson, endodontics-only since 2005. Most patients can be seen within 1 to 3 days. Call (707) 523-3636.",
   path: "/",
 })
 

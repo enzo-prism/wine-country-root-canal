@@ -127,7 +127,7 @@ export function HomeHero() {
             Santa Rosa Endodontist &amp; Root Canal Specialist
           </h1>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-brand-dark-text/80 sm:mt-6 sm:text-lg">
-            Microscope-guided root canal care focused on one goal: saving your natural tooth whenever that is possible.
+            Microscope-guided root canals in Santa Rosa, focused on one goal: saving your natural tooth whenever that is possible.
           </p>
 
           <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center">
