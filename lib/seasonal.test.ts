@@ -42,7 +42,8 @@ describe("isSeasonInRange", () => {
   })
 
   it("is on for the whole season, including launch day and Christmas Day", () => {
-    assert.equal(activeSeason, christmas2026)
+    assert.ok(activeSeason)
+    assert.deepEqual(activeSeason, { ...christmas2026, endsOn: "2026-12-25" })
     assert.equal(isSeasonInRange(christmas2026, new Date("2026-11-28T20:00:00Z")), true)
     assert.equal(isSeasonInRange(christmas2026, new Date("2026-12-25T08:00:00Z")), true)
   })
