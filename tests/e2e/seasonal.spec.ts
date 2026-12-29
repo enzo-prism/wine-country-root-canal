@@ -6,7 +6,7 @@ import { expect, test } from "../fixtures"
 
 test("?season=christmas shows the seasonal layer without overflow", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 })
-  await page.goto("/?season=christmas", { waitUntil: "domcontentloaded" })
+  await page.goto("/?season=christmas&phase=advent", { waitUntil: "domcontentloaded" })
 
   await expect(page.locator("html")).toHaveAttribute("data-wc-season", "christmas")
   await expect(page.getByText("Merry Christmas from Sonoma County")).toBeVisible()
